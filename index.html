@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Как получить первого клиента</title>
+<meta name="description" content="Как найти бизнесы, которым нужен сайт, и написать им первое сообщение.">
+<style>
+/* Светлая спокойная тема, лаванда (её 03.11: «для гайда мягкий светлый»); шрифт Gilroy из её библиотеки */
+@font-face { font-family: "Gilroy"; src: url("fonts/Gilroy-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+:root {
+  --bg: #F3F0F8;
+  --paper: #ECE7F5;
+  --cream: #F6F3FB;
+  --card: rgba(255,255,255,0.8);
+  --card-solid: #FFFFFF;
+  --line: rgba(27,18,48,0.09);
+  --line-2: rgba(27,18,48,0.16);
+  --ink: #1B1230;
+  --ink-2: #1B1230;
+  --text: #1B1230;
+  --text-mid: rgba(27,18,48,0.68);
+  --text-dim: rgba(27,18,48,0.48);
+  --text-faint: rgba(27,18,48,0.26);
+  --gold: #CBBDFF;
+  --gold-deep: #7B5CF0;
+  --gold-rgb: 123,92,240;
+  --cool: #DCD3EE;
+  --cool-rgb: 220,211,238;
+  --red: #f0432e;
+  --red-rgb: 240,67,46;
+  --shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 10px 30px rgba(27,18,48,0.07);
+  --sidebar-w: 280px;
+  --display: "Gilroy", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Gilroy", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Gilroy", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(760px 520px at 82% -6%, rgba(var(--gold-rgb),0.16), transparent 70%),
+    radial-gradient(820px 620px at 100% 100%, rgba(var(--cool-rgb),0.55), transparent 70%),
+    radial-gradient(640px 520px at 18% 70%, rgba(255,255,255,0.7), transparent 70%);
+}
+a { color: var(--ink); text-decoration-color: var(--gold-deep); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; color: inherit; }
+.hl { padding: 0 .16em; border-radius: 6px; background: var(--gold); color: var(--ink); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* каркас */
+.layout { position: relative; z-index: 1; min-height: 100vh; }
+.main { margin-left: var(--sidebar-w); padding: 48px 56px 64px; }
+.wrap { max-width: 860px; margin: 0 auto; }
+
+/* меню слева */
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w); z-index: 200;
+  background: rgba(246,247,249,0.78); border-right: 1px solid var(--line);
+  backdrop-filter: blur(26px) saturate(150%); -webkit-backdrop-filter: blur(26px) saturate(150%);
+  display: flex; flex-direction: column; padding: 20px 12px; overflow-y: auto;
+}
+.sidebar-brand { padding: 0 8px 20px; border-bottom: 1px solid var(--line); }
+.topnav { display: inline-flex; align-items: center; padding: 3px; border-radius: 12px; background: var(--ink-2); box-shadow: 0 8px 20px rgba(21,16,12,0.18); font-size: 12px; font-weight: 700; white-space: nowrap; text-decoration: none; color: var(--cream); }
+.topnav-on { padding: 6px 11px; border-radius: 9px; background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18); }
+.topnav-beam { width: 2px; height: 18px; margin: 0 8px; border-radius: 2px; background: var(--gold); box-shadow: 0 0 10px rgba(var(--gold-rgb),0.7); }
+.topnav-off { padding: 6px 11px 6px 0; color: rgba(244,239,231,0.5); }
+.sidebar-sub { margin-top: 16px; font-size: 12.5px; color: var(--text-mid); }
+.sidebar-progress { margin-top: 12px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.sidebar-progress-bar { height: 100%; background: linear-gradient(90deg, var(--cool), var(--gold-deep)); transition: width .3s ease; }
+.sidebar-nav { padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.nav-back { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 500; color: var(--text-mid); text-decoration: none; }
+.nav-back:hover { background: rgba(255,255,255,0.7); color: var(--text); }
+.nav-group { margin: 14px 12px 4px; font: 500 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--text-dim); }
+.nav-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 8px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 500; line-height: 1.3; color: var(--text-mid); background: none; border: 1px solid transparent; cursor: pointer; transition: background .2s, color .2s; }
+.nav-item:hover { background: rgba(255,255,255,0.7); color: var(--text); }
+.nav-item.active { background: var(--ink-2); color: var(--cream); box-shadow: 0 8px 20px rgba(21,16,12,0.16); }
+.nav-num { width: 24px; height: 24px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 500 10px var(--mono); color: var(--text-dim); background: rgba(255,255,255,0.8); border: 1px solid var(--line-2); }
+.nav-item.seen .nav-num { color: var(--ink); border-color: var(--gold-deep); }
+.nav-item.active .nav-num { background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: 600; }
+.sidebar-foot { margin-top: auto; padding: 20px 8px 0; font: 500 10.5px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); }
+.menu-btn { display: none; position: fixed; top: 14px; left: 16px; z-index: 210; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; background: var(--ink-2); color: var(--cream); border: 0; box-shadow: 0 8px 20px rgba(21,16,12,0.2); font: 600 13px var(--sans); cursor: pointer; }
+.menu-btn span { display: block; width: 14px; height: 1.5px; background: currentColor; box-shadow: 0 -4px 0 currentColor, 0 4px 0 currentColor; }
+.menu-btn b { font: 500 11px var(--mono); color: var(--gold); letter-spacing: .08em; }
+.sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(21,16,12,0.35); z-index: 190; backdrop-filter: blur(4px); }
+
+/* карточки */
+.glass { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+
+/* шапка (первый шаг) */
+.hero { padding: 12px 0 32px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 500 11px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--text-dim); }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(var(--gold-rgb),0.25); }
+.hero-title { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 6.6vw, 72px); line-height: 1.02; letter-spacing: -0.03em; margin: 16px 0 0; color: var(--ink); }
+.hero-sub { display: block; margin-top: 12px; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.25; letter-spacing: -0.02em; font-weight: 600; color: var(--text-mid); }
+.hero-lead { margin-top: 20px; max-width: 620px; font-size: 16px; color: var(--text-mid); }
+.hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+.fact { padding: 16px 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.fact-k { font: 500 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); }
+.fact-v { margin-top: 8px; font-size: 14px; font-weight: 600; line-height: 1.45; }
+
+/* полоса шагов */
+.bar { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 999px; margin-bottom: 20px; }
+.arrow { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--ink-2); color: var(--cream); font-size: 16px; cursor: pointer; display: grid; place-items: center; transition: transform .2s; }
+.arrow:hover { transform: translateY(-1px); }
+.arrow:disabled { opacity: .2; cursor: default; transform: none; }
+.track { flex: 1; display: flex; gap: 4px; min-width: 0; }
+.track button { flex: 1; height: 22px; border: 0; background: none; padding: 0; cursor: pointer; position: relative; }
+.track button::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; transform: translateY(-50%); border-radius: 3px; background: var(--line-2); transition: background .3s; }
+.track button.seen::before { background: rgba(21,16,12,0.45); }
+.track button.on::before { background: var(--gold); height: 6px; box-shadow: 0 0 0 1px var(--gold-deep); }
+.count { flex: none; font: 500 12px var(--mono); letter-spacing: .08em; color: var(--text-mid); padding-right: 10px; }
+.count b { color: var(--ink); font-weight: 600; }
+
+/* карточка шага */
+.step { padding: 32px; display: grid; gap: 20px; animation: in .45s cubic-bezier(.22,.61,.36,1); }
+@keyframes in { from { opacity: 0; transform: translateY(14px); } }
+.step > * { animation: in .5s cubic-bezier(.22,.61,.36,1) backwards; }
+.step > *:nth-child(2) { animation-delay: .05s; } .step > *:nth-child(3) { animation-delay: .1s; } .step > *:nth-child(4) { animation-delay: .15s; }
+.step > *:nth-child(5) { animation-delay: .2s; } .step > *:nth-child(n+6) { animation-delay: .25s; }
+.step h2 { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 3.8vw, 40px); line-height: 1.08; letter-spacing: -0.03em; margin-top: -8px; color: var(--ink); }
+.lead { max-width: 640px; font-size: 16px; color: var(--text-mid); }
+.step p { max-width: 66ch; color: var(--text-mid); font-size: 15px; line-height: 1.7; }
+.step h4 { margin-top: 4px; font: 500 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+
+/* действия по порядку */
+.do { list-style: none; display: grid; gap: 10px; counter-reset: d; }
+.do li { counter-increment: d; position: relative; padding: 16px 18px 16px 62px; border-radius: 16px; background: var(--card-solid); border: 1px solid var(--line); font-weight: 600; font-size: 15px; line-height: 1.5; }
+.do li::before { content: counter(d, decimal-leading-zero); position: absolute; left: 16px; top: 13px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 10.5px var(--mono); background: var(--gold); color: var(--ink); }
+.do li small { display: block; margin-top: 4px; font-weight: 400; font-size: 14px; line-height: 1.6; color: var(--text-mid); }
+code { font: 500 .86em var(--mono); background: rgba(21,16,12,0.06); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; word-break: break-word; }
+
+/* сообщение агенту */
+.say { padding: 18px; border-radius: 18px; background: var(--ink-2); display: grid; gap: 12px; box-shadow: 0 14px 34px rgba(21,16,12,0.18); }
+.say .who { font: 500 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(244,239,231,0.5); }
+.bubble { justify-self: end; max-width: 100%; padding: 14px 16px; border-radius: 14px; background: rgba(var(--gold-rgb),0.12); border: 1px solid rgba(var(--gold-rgb),0.3); color: var(--cream); font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; min-height: 1.6em; }
+.caret { display: inline-block; width: 2px; height: 1.1em; background: var(--gold); vertical-align: -3px; margin-left: 2px; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+.copy { justify-self: end; display: inline-flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 999px; border: 0; background: var(--cream); color: var(--ink); font: 700 13px var(--sans); cursor: pointer; transition: transform .2s; }
+.copy:hover { transform: translateY(-1px); }
+.copy i { width: 26px; height: 26px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; font-style: normal; font-size: 13px; }
+
+/* подсказки */
+.tip, .warn, .why { padding: 16px 18px; border-radius: 16px; font-size: 14.5px; line-height: 1.65; color: var(--text-mid); }
+.tip b, .warn b, .why b { display: block; margin-bottom: 6px; font: 600 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.tip { background: rgba(var(--cool-rgb),0.35); border: 1px solid rgba(var(--cool-rgb),0.9); }
+.warn { background: rgba(var(--red-rgb),0.07); border: 1px solid rgba(var(--red-rgb),0.28); } .warn b { color: #c22e1b; }
+.why { background: rgba(var(--gold-rgb),0.16); border: 1px solid rgba(var(--gold-rgb),0.55); }
+
+/* снимки */
+.shot { display: grid; gap: 10px; }
+.frame { position: relative; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid var(--line-2); box-shadow: 0 18px 40px rgba(21,16,12,0.12); }
+.frame.narrow { max-width: 360px; justify-self: center; width: 100%; }
+.frame .box { position: absolute; border: 3px solid var(--gold); border-radius: 12px; pointer-events: none; animation: glow 1.8s infinite; }
+@keyframes glow { 50% { box-shadow: 0 0 0 6px rgba(var(--gold-rgb),0.3); } }
+.cap { text-align: center; font-size: 12.5px; color: var(--text-dim); }
+
+/* примеры с Pinterest */
+.pins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pins figure { position: relative; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid var(--line-2); box-shadow: 0 12px 28px rgba(21,16,12,0.1); aspect-ratio: 3 / 4; }
+.pins img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.pins figcaption { position: absolute; left: 8px; bottom: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(11,12,14,0.82); color: var(--cream); font: 500 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.pins.three figure { aspect-ratio: 4 / 5; }
+.pins figcaption { white-space: nowrap; }
+@media (max-width: 560px) { .pins { grid-template-columns: 1fr 1fr; gap: 10px; } .pins.three { grid-template-columns: repeat(3, 1fr); gap: 8px; } .pins.three figcaption { display: none; } .pins figcaption { font-size: 9px; left: 6px; bottom: 6px; } }
+
+/* сетки и карточки */
+.grid2 { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+.grid4 { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+.need { padding: 20px; border-radius: 16px; background: var(--card-solid); border: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.need .t { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 700 17px/1.3 var(--display); letter-spacing: -0.02em; }
+.need .tag { flex: none; padding: 4px 9px; border-radius: 999px; font: 600 9.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; background: var(--gold); color: var(--ink); }
+.need .tag.opt { background: none; color: var(--text-dim); border: 1px solid var(--line-2); }
+.need p { font-size: 14px; }
+.you { padding: 16px; border-radius: 16px; background: var(--card-solid); border: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.you .k { justify-self: start; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 10px var(--mono); background: var(--gold); color: var(--ink); }
+.you strong { font: 700 15px/1.3 var(--display); letter-spacing: -0.01em; }
+.you span { font-size: 13px; line-height: 1.5; color: var(--text-mid); }
+.path { display: flex; gap: 16px; align-items: flex-start; margin-top: 8px; }
+.path .big { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font: 700 22px var(--display); color: var(--cream); background: var(--ink-2); }
+.path strong { display: block; font: 700 18px/1.3 var(--display); letter-spacing: -0.02em; }
+.path p { margin-top: 4px; }
+
+/* схема окна Claude (само приложение тёмное) */
+.win { border-radius: 16px; overflow: hidden; background: #141519; border: 1px solid var(--line-2); font-size: 12px; color: #cfcfd6; box-shadow: 0 18px 40px rgba(21,16,12,0.18); }
+.win .top { display: flex; gap: 6px; align-items: center; padding: 10px 12px; background: #1c1d22; }
+.win .top i { width: 10px; height: 10px; border-radius: 50%; background: #45464f; }
+.win .tabs { display: flex; gap: 4px; margin-left: 12px; }
+.win .tabs b { padding: 4px 10px; border-radius: 8px; background: #26272d; font-weight: 600; }
+.win .tabs b.hl { background: var(--gold); color: var(--ink); animation: pulse 1.6s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(var(--gold-rgb),0.5); } 70%, 100% { box-shadow: 0 0 0 7px rgba(var(--gold-rgb),0); } }
+.win .body { display: grid; grid-template-columns: 22% 1fr 34%; min-height: 230px; }
+.win .side { background: #18191d; padding: 10px; display: grid; gap: 6px; align-content: start; }
+.win .side span { height: 9px; border-radius: 5px; background: #2a2b31; }
+.win .chat { padding: 12px; display: grid; gap: 8px; align-content: end; }
+.win .msg { justify-self: end; background: #2a2b31; border-radius: 10px; padding: 6px 9px; max-width: 90%; }
+.win .msg.a { justify-self: start; background: none; padding: 0; color: #9d9da8; }
+.win .input { border: 1px solid #33343b; border-radius: 10px; padding: 8px; display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+.win .folder { background: #26272d; border-radius: 6px; padding: 3px 7px; }
+.win .folder.hl { background: var(--gold); color: var(--ink); font-weight: 600; animation: pulse 1.6s infinite; }
+.win .right { background: var(--bg); padding: 8px; display: grid; gap: 6px; align-content: start; border-left: 1px solid #26272d; }
+.win .right .h { border-radius: 8px; height: 46px; padding: 7px; background: var(--ink-2); font: 700 11px/1.2 var(--display); color: var(--cream); }
+.win .right .d { height: 5px; border-radius: 3px; width: 70%; background: var(--gold); }
+.win .right .c { border-radius: 8px; height: 60px; background: #fff; border: 1px solid var(--line); }
+.win.hl-right .right { box-shadow: inset 0 0 0 3px var(--gold); animation: pulsein 1.6s infinite; }
+@keyframes pulsein { 50% { box-shadow: inset 0 0 0 6px rgba(var(--gold-rgb),0.45); } }
+
+/* терминал */
+.term { border-radius: 16px; overflow: hidden; background: #0b0c0e; border: 1px solid var(--line-2); box-shadow: 0 14px 34px rgba(21,16,12,0.16); }
+.term .top { display: flex; gap: 6px; align-items: center; padding: 9px 12px; background: #1c1d22; color: rgba(244,239,231,0.45); font: 500 11px var(--mono); letter-spacing: .08em; }
+.term .top i { width: 10px; height: 10px; border-radius: 50%; background: #45464f; }
+.term .top span { margin-left: 8px; }
+.term pre { padding: 14px 16px; min-height: 150px; color: #e8e3c4; font: 13px/1.6 var(--mono); white-space: pre-wrap; word-break: break-word; }
+
+/* частые вопросы, как на aiagentsystem.site */
+.faq { display: grid; gap: 10px; }
+.faq details { border-radius: 16px; background: var(--card-solid); border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s; }
+.faq details[open] { border-color: rgba(var(--gold-rgb),0.7); box-shadow: 0 10px 30px rgba(var(--gold-rgb),0.12); }
+.faq summary { list-style: none; cursor: pointer; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; font: 700 15.5px/1.35 var(--display); letter-spacing: -0.01em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); font: 400 17px/1 var(--sans); transition: transform .2s, background .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--gold); border-color: var(--gold); }
+.faq details p { padding: 0 18px 16px; font-size: 14.5px; }
+
+/* кнопки внизу */
+.nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid var(--line); margin-top: 4px; }
+.nav > :only-child { margin-left: auto; }
+.btn { display: inline-flex; align-items: center; gap: 12px; padding: 8px 8px 8px 20px; border-radius: 999px; border: 0; background: var(--ink-2); color: var(--cream); font: 700 14px var(--sans); text-align: left; cursor: pointer; transition: transform .2s, box-shadow .2s; margin-top: 16px; box-shadow: 0 10px 24px rgba(21,16,12,0.16); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(21,16,12,0.22); }
+.btn i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; font-style: normal; font-size: 15px; }
+.btn-ghost { background: rgba(255,255,255,0.6); color: var(--ink); border: 1px solid var(--line-2); padding: 12px 20px; box-shadow: none; }
+.btn-ghost:hover { background: #fff; box-shadow: none; }
+
+.foot { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-dim); }
+
+/* адаптив */
+@media (max-width: 1100px) { .main { padding: 40px 32px 56px; } }
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); transition: transform .25s ease; box-shadow: 22px 0 56px rgba(21,16,12,0.18); background: rgba(246,247,249,0.97); }
+  .sidebar.open { transform: none; }
+  .sidebar-overlay.open { display: block; }
+  .menu-btn { display: inline-flex; }
+  .main { margin-left: 0; padding: 72px 16px 48px; }
+  .hero-facts, .grid2 { grid-template-columns: 1fr; }
+  .grid4 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .step { padding: 22px 18px; }
+  .bar { gap: 8px; }
+  .arrow { width: 34px; height: 34px; }
+  .win .body { grid-template-columns: 0 1fr 38%; } .win .side { padding: 0; overflow: hidden; }
+  .nav { flex-direction: column-reverse; align-items: stretch; }
+  .nav .btn { justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ===== Сайт аренды VIP: Клодик, скачивание, Telegram, показ панели (её 03.11: «гайд более интерактив и анимация») ===== */
+@font-face { font-family: "Druk"; src: url("fonts/DrukCyr-MediumItalic.woff2") format("woff2"); font-weight: 500; font-style: italic; }
+@font-face { font-family: "Gilroy"; src: url("fonts/Gilroy-Bold.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Gilroy"; src: url("fonts/Gilroy-Black.woff2") format("woff2"); font-weight: 900; }
+.klodik { width: 100%; height: 100%; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: end; }
+.hero-kl { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.hero-kl .kl-big { width: 300px; height: 168px; }
+.kl-say { position: relative; background: var(--ink-2); color: var(--cream); font-weight: 600; font-size: 14px; line-height: 1.35; padding: 10px 14px; border-radius: 14px; animation: klsay .45s cubic-bezier(.2,1.6,.4,1) both; }
+.kl-say.big { font-size: 15px; padding: 11px 16px; }
+.kl-say.big::after { content: ""; position: absolute; left: 34%; bottom: -7px; border: 7px solid transparent; border-bottom: 0; border-top-color: var(--ink-2); }
+@keyframes klsay { from { opacity: 0; transform: translateY(6px) scale(.92); } to { opacity: 1; transform: none; } }
+.step-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.kl-guide { display: flex; align-items: center; gap: 4px; flex: none; }
+.kl-guide .kl-small { width: 150px; height: 84px; order: 1; }
+.kl-guide .kl-say { order: 0; max-width: 190px; }
+.kl-guide .kl-say::after { content: ""; position: absolute; right: -7px; top: 50%; margin-top: -7px; border: 7px solid transparent; border-right: 0; border-left-color: var(--ink-2); }
+@media (max-width: 760px) {
+  .hero-in { grid-template-columns: 1fr; }
+  .hero-kl .kl-big { width: 260px; height: 146px; }
+  .step-head { flex-direction: column; align-items: stretch; }
+  .kl-guide { align-self: flex-end; }
+  .kl-guide .kl-small { width: 128px; height: 72px; }
+}
+
+.dl { display: flex; }
+.dl-btn { display: inline-flex; align-items: center; gap: 14px; border: 0; cursor: pointer; padding: 16px 26px 16px 16px; border-radius: 20px; background: var(--ink-2); color: var(--cream); text-align: left; box-shadow: 0 16px 36px rgba(21,16,12,.22); transition: transform .2s; animation: dlpulse 2.2s infinite; }
+.dl-btn:hover { transform: translateY(-2px); }
+.dl-btn b { display: block; font: 700 18px var(--display); letter-spacing: -0.01em; }
+.dl-btn small { display: block; margin-top: 2px; font-size: 13px; color: rgba(244,239,231,.6); }
+.dl-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--gold); color: var(--ink); font: 800 22px var(--display); }
+.dl-btn.done { animation: none; }
+.dl-btn.done .dl-ico { background: #8ee08a; }
+@keyframes dlpulse { 0%, 100% { box-shadow: 0 16px 36px rgba(21,16,12,.22), 0 0 0 0 rgba(var(--gold-rgb), .55); } 50% { box-shadow: 0 16px 36px rgba(21,16,12,.22), 0 0 0 10px rgba(var(--gold-rgb), 0); } }
+
+.vframe { border-radius: 16px; overflow: hidden; background: #000; border: 1px solid var(--line-2); box-shadow: 0 22px 46px rgba(21,16,12,.18); }
+.vbar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #1c1d22; }
+.vbar i { width: 10px; height: 10px; border-radius: 50%; background: #45464f; }
+.vbar span { margin-left: 10px; padding: 3px 12px; border-radius: 8px; background: #26272d; color: #9a9aa6; font: 500 11px var(--mono); }
+.vframe video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+/* Telegram на телефоне */
+.tg-wrap { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 22px; align-items: start; }
+.tg { display: grid; gap: 12px; justify-items: center; position: sticky; top: 16px; }
+.phone { position: relative; width: 300px; height: 560px; border-radius: 42px; background: #0b0c0e; padding: 12px; box-shadow: 0 30px 60px rgba(21,16,12,.28), inset 0 0 0 2px #2a2b31; overflow: hidden; }
+.notch { position: absolute; left: 50%; top: 14px; width: 92px; height: 24px; margin-left: -46px; border-radius: 14px; background: #000; z-index: 3; }
+.tg-chat, .setup { position: absolute; inset: 12px; border-radius: 31px; overflow: hidden; display: flex; flex-direction: column; background: #dfe8d6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='8' cy='8' r='1.5' fill='%23c9d6be'/%3E%3Ccircle cx='28' cy='24' r='1.2' fill='%23c9d6be'/%3E%3C/svg%3E"); }
+.tg-head { display: flex; align-items: center; gap: 10px; padding: 44px 14px 10px; background: #fff; border-bottom: 1px solid #e6e6e6; }
+.tg-head b { display: flex; align-items: center; gap: 4px; font-size: 14.5px; color: #111; }
+.tg-head small { display: block; font-size: 12px; color: #3a8be0; }
+.tick { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: #3a8be0; color: #fff; font-size: 9px; font-style: normal; }
+.av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 700 12px var(--sans, Arial); }
+.av.bf { background: linear-gradient(135deg, #4fa3e8, #2b6fc2); }
+.av.vc { background: linear-gradient(135deg, #D97757, #A9512F); }
+.tg-list { flex: 1; overflow-y: auto; padding: 12px 10px; display: flex; flex-direction: column; gap: 7px; scrollbar-width: none; }
+.tg-list::-webkit-scrollbar { display: none; }
+.msg { max-width: 84%; padding: 8px 11px; border-radius: 15px; font-size: 13px; line-height: 1.4; color: #111; animation: msgin .35s cubic-bezier(.2,1.5,.4,1) both; word-break: break-word; }
+.msg.in { align-self: flex-start; background: #fff; border-bottom-left-radius: 5px; }
+.msg.out { align-self: flex-end; background: #e1fec6; border-bottom-right-radius: 5px; }
+@keyframes msgin { from { opacity: 0; transform: translateY(8px) scale(.94); } to { opacity: 1; transform: none; } }
+.msg.dots { display: flex; gap: 4px; padding: 11px 13px; }
+.msg.dots i { width: 6px; height: 6px; border-radius: 50%; background: #9aa3ad; animation: tdot 1s infinite; }
+.msg.dots i:nth-child(2) { animation-delay: .15s; } .msg.dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes tdot { 0%, 100% { opacity: .35; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
+.tok { display: block; margin-top: 6px; padding: 5px 7px; border-radius: 7px; background: #f0f2f5; font: 600 11px var(--mono); color: #2b6fc2; word-break: break-all; transition: background .3s, box-shadow .3s; }
+.tok.hl { background: rgba(var(--gold-rgb), .45); box-shadow: 0 0 0 2px var(--gold); }
+.copied { display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 999px; background: #111; color: #fff; font: 600 10.5px var(--mono); font-style: normal; animation: msgin .35s both; }
+.msg.zay { display: flex; flex-direction: column; gap: 2px; border-left: 3px solid #D97757; max-width: 92%; }
+.msg.zay b { font-size: 13.5px; margin-bottom: 3px; }
+.msg.zay span { font-size: 12.5px; color: #333; }
+.msg.zay .sum { font-weight: 700; color: #111; }
+.tg-start, .tg-input { margin: 8px 10px 14px; padding: 11px; border-radius: 14px; text-align: center; font-size: 13px; }
+.tg-start { background: #3a8be0; color: #fff; font-weight: 700; letter-spacing: .06em; animation: pulse 1.4s infinite; }
+.tg-input { background: #fff; color: #9aa3ad; text-align: left; }
+.setup { background: #f4f1ec; padding: 44px 14px 14px; gap: 12px; }
+.url { padding: 7px 10px; border-radius: 10px; background: #fff; border: 1px solid #e3ded6; font: 500 10.5px var(--mono); color: #6b6b6b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.setup-card { margin-top: 30px; padding: 18px 16px; border-radius: 18px; background: #fff; display: grid; gap: 10px; box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+.setup-card b { font-size: 17px; color: #111; }
+.setup-card > span { font-size: 12.5px; color: #6b6b6b; }
+.field { min-height: 38px; padding: 9px 10px; border-radius: 10px; border: 1.5px solid #ddd; font: 600 10.5px var(--mono); color: #111; word-break: break-all; }
+.field.on { border-color: var(--gold-deep); }
+.caret2 { display: inline-block; width: 1.5px; height: 12px; margin-left: 1px; background: #111; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.cbtn { padding: 11px; border-radius: 12px; background: #111; color: #fff; text-align: center; font-weight: 700; font-size: 13.5px; transition: transform .15s, background .2s; }
+.cbtn.press { animation: press .5s .3s both; }
+@keyframes press { 40% { transform: scale(.94); background: #333; } 100% { transform: none; } }
+.okline { padding: 10px; border-radius: 12px; background: #e3f7df; color: #1d6b25; font-weight: 700; font-size: 13px; text-align: center; animation: msgin .4s both; }
+.push { position: absolute; left: 20px; right: 20px; top: 44px; z-index: 4; padding: 10px 12px; border-radius: 16px; background: rgba(255,255,255,.96); box-shadow: 0 12px 30px rgba(0,0,0,.22); display: grid; gap: 2px; animation: pushin .6s cubic-bezier(.2,1.4,.4,1) both; }
+.push b { font-size: 12.5px; color: #111; } .push span { font-size: 12px; color: #444; }
+@keyframes pushin { from { transform: translateY(-80px); opacity: 0; } to { transform: none; opacity: 1; } }
+.tg-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 320px; }
+.tg-tabs button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-2); background: var(--card-solid); border-radius: 999px; padding: 6px 11px 6px 6px; font: 600 12px var(--sans, Arial); color: var(--text-mid); cursor: pointer; }
+.tg-tabs button span { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--line); font: 600 10px var(--mono); }
+.tg-tabs button.past span { background: #8ee08a; }
+.tg-tabs button.on { background: var(--ink-2); color: var(--cream); border-color: var(--ink-2); }
+.tg-tabs button.on span { background: var(--gold); color: var(--ink); }
+@media (max-width: 860px) { .tg-wrap { grid-template-columns: 1fr; } .tg { position: static; } }
+
+/* Панель справа в движении: тот же вид, что у настоящей панели */
+.pd { background: #120A1E; border-radius: 26px; padding: 12px; color: #fff; font-family: "Gilroy", Arial, sans-serif; box-shadow: 0 22px 46px rgba(21,16,12,.22); min-height: 470px; display: flex; flex-direction: column; gap: 10px; }
+.pd-top { background: #8F6BFF; border-radius: 18px; padding: 12px 14px; }
+.pd-tag { display: inline-flex; align-items: center; gap: 6px; background: #DDF21B; color: #120A1E; border-radius: 999px; padding: 4px 10px; font-weight: 900; font-size: 10.5px; text-transform: uppercase; font-style: italic; }
+.pd-tag i { width: 6px; height: 6px; border-radius: 50%; background: #120A1E; }
+.pd-h { margin-top: 8px; font-family: "Druk", Impact, sans-serif; font-style: italic; font-weight: 500; text-transform: uppercase; font-size: 26px; line-height: .95; }
+.pd-h em { font-style: inherit; color: #DDF21B; }
+.pd-beads { display: flex; align-items: center; gap: 6px; background: #1E1131; border-radius: 14px; padding: 10px 12px; }
+.pd-beads span { width: 10px; height: 10px; border-radius: 50%; background: #3A2758; transition: background .3s, transform .3s; }
+.pd-beads span.done { background: #DDF21B; }
+.pd-beads span.cur { background: #fff; transform: scale(1.35); box-shadow: 0 0 0 3px #8F6BFF; }
+.pd-beads span.stop { background: #FF7A1F; transform: scale(1.35); }
+.pd-beads b { margin-left: auto; font-size: 12px; color: #DDF21B; }
+.pd-card { flex: 1; border-radius: 18px; padding: 14px; background: #1E1131; border: 2px solid transparent; transition: border-color .3s; }
+.pd-card.stop { border-color: #FF7A1F; }
+.pd-k { display: inline-block; background: #8F6BFF; border-radius: 999px; padding: 3px 9px; font-weight: 900; font-size: 10px; text-transform: uppercase; font-style: italic; }
+.pd-t { margin-top: 8px; font-family: "Druk", Impact, sans-serif; font-style: italic; font-weight: 500; text-transform: uppercase; font-size: 22px; line-height: 1; }
+.pd-lines { margin-top: 10px; display: grid; gap: 7px; }
+.pd-lines p { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.35; color: #EFE8FF; animation: msgin .4s both; }
+.pd-lines i { flex: none; width: 7px; height: 7px; margin-top: 5px; border-radius: 50%; background: #DDF21B; }
+.pd-card { position: relative; padding-right: 140px; min-height: 230px; display: flex; flex-direction: column; align-items: flex-start; }
+.pd-card .pd-btn { margin-top: auto; }
+.pd-card .pd-lines p.fresh { animation: msgin .4s both, pdflash 1.4s ease-out; border-radius: 8px; }
+@keyframes pdflash { 0% { background: rgba(221,242,27,.35); } 100% { background: transparent; } }
+.pd-btn { display: inline-block; margin-top: 12px; padding: 9px 14px; border-radius: 999px; background: #fff; color: #120A1E; font-weight: 900; font-size: 12.5px; animation: msgin .4s both; }
+.pd-btn.lime { background: #DDF21B; }
+.pd-kl { position: absolute; top: 10px; right: 8px; width: 130px; height: 73px; transition: top .9s cubic-bezier(.6,0,.3,1), right .9s cubic-bezier(.6,0,.3,1); animation: pdin .55s cubic-bezier(.3,1.6,.5,1) both; }
+.pd-kl.at-btn { top: calc(100% - 82px); right: 18px; }
+@keyframes pdin { from { transform: translateY(-50px); opacity: 0; } to { transform: none; opacity: 1; } }
+.pd-say { position: absolute; right: calc(100% - 8px); bottom: 26px; white-space: nowrap; background: #FF7A1F; color: #120A1E; border-radius: 12px; padding: 7px 10px; font-weight: 900; font-size: 12px; animation: klsay .45s .5s cubic-bezier(.2,1.6,.4,1) both; }
+.pd-say::after { content: ""; position: absolute; right: -6px; bottom: 9px; border: 6px solid transparent; border-right: 0; border-left-color: #FF7A1F; }
+.pd-say.lime { background: #DDF21B; } .pd-say.lime::after { border-left-color: #DDF21B; }
+.pd-grid { align-items: start; }
+@media (prefers-reduced-motion: reduce) { .dl-btn, .tg-start { animation: none; } }
+.win .msg:not(.a) { color: #fff; background: #4a3d78; }
+.zhivo { border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid var(--line-2); box-shadow: 0 18px 40px rgba(21,16,12,.12); }
+.zhivo video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.kur { position: absolute; width: 34px; height: 34px; pointer-events: none; z-index: 3; animation: kur 3.4s cubic-bezier(.5,0,.2,1) infinite; filter: drop-shadow(0 3px 5px rgba(0,0,0,.35)); }
+@keyframes kur { 0% { transform: translate(110px, 90px); opacity: 0; } 12% { opacity: 1; } 46%, 54% { transform: none; } 60% { transform: scale(.78); } 68%, 92% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+.shot .frame .box { animation: obv 3.4s infinite; border-width: 4px; }
+@keyframes obv { 0%, 56% { box-shadow: 0 0 0 0 rgba(var(--gold-rgb), 0); } 64% { box-shadow: 0 0 0 10px rgba(var(--gold-rgb), .45); } 100% { box-shadow: 0 0 0 16px rgba(var(--gold-rgb), 0); } }
+.kuda { display: inline-block; justify-self: start; font-weight: 700; font-size: 16px; }
+.sc { position: relative; border-radius: 16px; overflow: hidden; min-height: 250px; border: 1px solid var(--line-2); box-shadow: 0 18px 40px rgba(21,16,12,.12); font-family: inherit; }
+.sc-bar { display: flex; gap: 7px; align-items: center; padding: 12px 14px; font-size: 14px; font-weight: 600; } .sc-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; } .sc-bar i:nth-child(2) { background: #febc2e; } .sc-bar i:nth-child(3) { background: #28c840; margin-right: 8px; }
+.sc-ic { width: 78px; height: 78px; border-radius: 19px; display: grid; place-items: center; background: #d97757; color: #fff; font-size: 46px; line-height: 1; }
+.sc-mac { background: #f4f3f7; } .sc-mac .row { display: flex; justify-content: space-around; align-items: center; padding: 26px 24px 34px; text-align: center; font-size: 15px; font-weight: 600; }
+.sc-mac .fold { width: 92px; height: 72px; border-radius: 12px; background: #62b5f5; display: grid; place-items: center; color: #fff; font-size: 34px; margin: 0 auto 8px; animation: fold 3.6s infinite; } .sc-mac .sc-ic { margin: 0 auto 8px; }
+.sc-mac .arr { font-size: 40px; color: #a7a2b6; } .sc-mac .mov { position: relative; } .sc-mac .ghost { position: absolute; left: 50%; top: 0; margin-left: -39px; opacity: 0; animation: ghost 3.6s infinite; z-index: 2; }
+@keyframes ghost { 0%, 12% { transform: none; opacity: 0; } 18% { opacity: .95; } 62% { transform: translateX(var(--d, 300px)) scale(.62); opacity: .95; } 72%, 100% { transform: translateX(var(--d, 300px)) scale(.3); opacity: 0; } }
+@keyframes fold { 0%, 58% { transform: none; } 68% { transform: scale(1.14); } 80%, 100% { transform: none; } }
+.sc-win { background: #fff; } .sc-win .sc-bar { background: #eef1f7; } .sc-win .file { display: flex; gap: 14px; align-items: center; margin: 22px; padding: 12px 14px; border-radius: 10px; background: #dcebff; font-weight: 600; font-size: 16px; position: relative; } .sc-win .file .sc-ic { width: 46px; height: 46px; border-radius: 11px; font-size: 27px; }
+.sc-win .prog { margin: 0 22px 26px; height: 12px; border-radius: 9px; background: #e8e8ef; overflow: hidden; } .sc-win .prog b { display: block; height: 100%; background: #7C5CFF; animation: prog 4s infinite; } @keyframes prog { 0%, 40% { width: 0; } 85%, 100% { width: 100%; } }
+.sc-cl { background: #1f1f1f; color: #ececec; } .sc-cl .sc-bar { border-bottom: 1px solid #333; } .sc-cl .sw { margin-left: 6px; display: flex; border-radius: 10px; background: #2d2d2d; padding: 3px; font: 600 14px var(--mono); } .sc-cl .sw span { padding: 6px 14px; border-radius: 8px; } .sc-cl .sw .on { background: #565656; }
+.sc-cl .pole { margin: 26px 20px 10px; border: 1px solid #484848; background: #303030; border-radius: 14px; padding: 16px; min-height: 84px; color: #a5a5a5; font-size: 16px; line-height: 1.45; position: relative; overflow-wrap: anywhere; } .sc-cl .otpr { position: absolute; right: 12px; bottom: 12px; width: 38px; height: 38px; border-radius: 10px; background: #d97757; color: #fff; display: grid; place-items: center; font-size: 20px; }
+.sc-cl .niz { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 20px 22px; font-size: 15px; } .sc-cl .niz > span { position: relative; padding: 9px 14px; border-radius: 10px; background: #303030; } .sc-cl .hl { outline: 3px solid #b9a5ff; }
+.sc-cl .menu { margin: 0 20px 22px; width: min(290px, 80%); border-radius: 12px; background: #3a3a3a; padding: 7px; font-size: 16px; } .sc-cl .menu div { position: relative; padding: 11px 13px; border-radius: 8px; } .sc-cl .menu .hl { background: #565656; }
+.sc-cl .kart { margin: 22px 20px 24px; border: 1px solid #555; border-radius: 14px; background: #2b2b2b; padding: 18px; font-size: 16px; } .sc-cl .kart .kn { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; } .sc-cl .kn span { position: relative; padding: 11px 18px; border-radius: 10px; background: #444; font-weight: 600; } .sc-cl .kn .da { background: #fff; color: #111; outline: 3px solid #b9a5ff; }
+.kur.v { left: 70%; top: 55%; }
+.frame .pap { position: absolute; left: 50%; top: 24%; width: 132px; margin-left: -66px; text-align: center; font-weight: 700; font-size: 14px; animation: pap 3.8s infinite; } .pap i { display: block; width: 92px; height: 70px; margin: 0 auto 6px; border-radius: 6px 14px 12px 12px; background: #62b5f5; box-shadow: 0 10px 22px rgba(0,0,0,.2); }
+@keyframes pap { 0% { transform: translate(-210px, 120px); opacity: 0; } 15% { opacity: 1; } 60%, 85% { transform: none; opacity: 1; } 100% { transform: scale(.7); opacity: 0; } }
+@media (max-width: 720px) { .sc-mac .ghost { --d: 170px; } .sc-mac .arr { font-size: 26px; } .sc-mac .row { padding: 22px 8px 28px; } }
+.shot .frame .box { border: 0; outline: 4px solid #8b6cff; outline-offset: 4px; }
+.sc-cl .hl, .sc-cl .menu .hl { color: #fff; }
+.do li { font-size: 18px; line-height: 1.4; } .do li small { font-size: 16px; line-height: 1.45; } .tip, .warn, article p { font-size: 17px; line-height: 1.5; } article h4 { font-size: 17px; } .bubble { font-size: 16px; }
+
+/* «Первый клиент»: живые блоки поверх вида гайда «AI-сайты» */
+.polya { padding: 18px; border-radius: 18px; background: var(--card-solid); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(var(--gold-rgb), .08); }
+.polya-h { font: 600 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 12px; }
+.polya-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.polya label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-mid); }
+.polya input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--cream); font: 600 16px var(--sans); color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s; }
+.polya input:focus { border-color: var(--gold-deep); box-shadow: 0 0 0 4px rgba(var(--gold-rgb), .18); background: #fff; }
+.polya input::placeholder { color: var(--text-faint); }
+.pk-blok { display: grid; gap: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card-solid); font: 700 14px var(--sans); color: var(--ink); cursor: pointer; transition: transform .15s, background .2s, border-color .2s, box-shadow .2s; }
+.chip:hover { transform: translateY(-1px); border-color: var(--gold-deep); }
+.chip.on { background: var(--ink); color: var(--cream); border-color: var(--ink); box-shadow: 0 8px 20px rgba(21,16,12,.18); }
+.pk-opis { font-size: 16px; color: var(--text-mid); animation: msgin .35s both; }
+.pk-say .bubble { justify-self: stretch; font-size: 16px; animation: msgin .35s both; }
+.pk-say .fill { font-weight: 700; color: #fff; background: rgba(var(--gold-rgb), .55); border-radius: 6px; padding: 0 .2em; }
+.pk-say .pk-need { font-weight: 700; color: var(--gold); border-bottom: 2px dashed rgba(203,189,255,.7); }
+
+.pomo { padding: 20px; border-radius: 20px; background: var(--ink-2); color: var(--cream); display: grid; gap: 14px; box-shadow: 0 18px 40px rgba(21,16,12,.2); }
+.pomo-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.pomo .who { font: 500 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(244,239,231,.5); }
+.pomo-name { font: 700 22px/1.2 var(--display); letter-spacing: -.02em; margin-top: 4px; }
+.pomo .copy { padding: 9px 9px 9px 20px; font-size: 15px; }
+.pomo-t { position: relative; max-height: 230px; overflow: hidden; padding: 16px 18px; border-radius: 14px; background: rgba(var(--gold-rgb), .12); border: 1px solid rgba(var(--gold-rgb), .3); font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; transition: max-height .5s; }
+.pomo-t::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(transparent, #1B1230); pointer-events: none; transition: opacity .3s; }
+.pomo-t.open { max-height: 6000px; } .pomo-t.open::after { opacity: 0; }
+.pomo-more { justify-self: start; border: 0; background: none; color: var(--gold); font: 700 14px var(--sans); cursor: pointer; padding: 4px 0; }
+
+.pk-ws { display: flex; align-items: center; gap: 10px; color: #fff; }
+.pk-tgl { margin-left: auto; width: 36px; height: 20px; border-radius: 999px; background: #555; position: relative; animation: tgl 3.4s infinite; }
+.pk-tgl::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; animation: tglk 3.4s infinite; }
+@keyframes tgl { 0%, 58% { background: #555; } 66%, 100% { background: #7B5CF0; } }
+@keyframes tglk { 0%, 58% { transform: none; } 66%, 100% { transform: translateX(16px); } }
+
+.primer { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
+.pk-cl { border-radius: 16px; overflow: hidden; background: #1f1f1f; border: 1px solid var(--line-2); box-shadow: 0 18px 40px rgba(21,16,12,.18); color: #ececec; }
+.pk-cl .sc-bar { border-bottom: 1px solid #333; }
+.pk-list { height: 520px; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
+.pk-m { align-self: flex-end; max-width: 80%; padding: 10px 14px; border-radius: 14px; background: #3a3a3a; font-size: 15px; line-height: 1.5; white-space: pre-wrap; animation: msgin .35s cubic-bezier(.2,1.5,.4,1) both; }
+.pk-m.a { align-self: flex-start; background: none; padding: 4px 2px; max-width: 92%; color: #ececec; }
+.pk-m.a.card { padding: 14px 16px; border-radius: 14px; background: #2b2b2b; border: 1px solid #4a4a4a; border-left: 4px solid #D97757; }
+.pk-m.dots { display: flex; gap: 5px; padding: 12px 4px; }
+.pk-m.dots i { width: 7px; height: 7px; border-radius: 50%; background: #8a8a8a; animation: tdot 1s infinite; }
+.pk-m.dots i:nth-child(2) { animation-delay: .15s; } .pk-m.dots i:nth-child(3) { animation-delay: .3s; }
+.pk-ph { display: grid; gap: 14px; justify-items: center; position: sticky; top: 16px; }
+.pk-ph .tg-chat { background-color: #efe7dc; }
+.pk-ph .msg { font-size: 13px; }
+.pk-ph .msg.out { background: #d9fdd3; }
+.pk-ph .tg-head small { color: #1aa250; }
+.pk-again { justify-content: center; padding: 10px 18px; }
+
+.pk-mysl { padding: 26px 24px; border-radius: 20px; background: var(--ink-2); color: var(--cream); box-shadow: 0 18px 40px rgba(21,16,12,.2); }
+.pk-mysl-k { font: 600 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(244,239,231,.5); }
+.pk-mysl-t { margin: 10px 0 8px; font: 700 clamp(26px, 3.6vw, 38px)/1.1 var(--display); letter-spacing: -.03em; }
+.pk-mysl-t::after { content: ""; display: block; width: 64px; height: 4px; margin-top: 14px; border-radius: 4px; background: var(--gold); box-shadow: 0 0 14px rgba(var(--gold-rgb), .8); }
+.pk-mysl p { color: rgba(244,239,231,.75); font-size: 17px; }
+
+.pk-lim-n { font: 700 46px/1 var(--display); letter-spacing: -.04em; color: var(--gold-deep); }
+.pk-kanal { display: grid; gap: 10px; padding: 18px 20px; border-radius: 16px; background: var(--card-solid); border: 1px solid var(--line); animation: msgin .35s both; }
+.pk-kanal p { font-size: 17px; line-height: 1.55; }
+
+.pk-cena { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; padding: 24px; border-radius: 20px; background: var(--ink-2); color: var(--cream); box-shadow: 0 18px 40px rgba(21,16,12,.2); }
+.pk-cena-k { font: 600 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(244,239,231,.5); }
+.pk-cena-n { margin-top: 6px; font: 700 clamp(44px, 6vw, 64px)/1 var(--display); letter-spacing: -.04em; color: var(--gold); white-space: nowrap; }
+.pk-cena p { color: rgba(244,239,231,.75); font-size: 16px; }
+.voronki { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.vor { padding: 18px; border-radius: 16px; background: var(--card-solid); border: 1px solid var(--line); display: grid; gap: 9px; }
+.vor-z { font: 700 15px/1.3 var(--display); margin-bottom: 4px; }
+.vor-r { display: grid; grid-template-columns: 128px minmax(0, 1fr) 34px; gap: 10px; align-items: center; font-size: 13.5px; color: var(--text-mid); }
+.vor-r b { text-align: right; color: var(--ink); font-size: 15px; }
+.vor-b { height: 10px; border-radius: 9px; background: #eeeaf6; overflow: hidden; }
+.vor-b i { display: block; height: 100%; border-radius: 9px; background: var(--gold); transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+.vor-r.vor-win { color: var(--ink); font-weight: 700; } .vor-r.vor-win .vor-b i { background: var(--gold-deep); box-shadow: 0 0 12px rgba(var(--gold-rgb), .7); }
+
+.spos-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.spos { display: grid; gap: 10px; align-content: start; text-align: left; padding: 16px; min-height: 104px; border-radius: 16px; border: 1px solid var(--line); background: var(--card-solid); cursor: pointer; font: inherit; color: var(--ink); transition: transform .15s, border-color .2s, box-shadow .2s, background .2s; }
+.spos:hover { transform: translateY(-2px); border-color: var(--gold-deep); }
+.spos.on { background: var(--ink); color: var(--cream); border-color: var(--ink); box-shadow: 0 14px 30px rgba(21,16,12,.2); }
+.spos-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 10.5px var(--mono); background: var(--gold); color: var(--ink); }
+.spos-t { font: 700 15.5px/1.3 var(--display); letter-spacing: -.01em; }
+.spos-d { display: grid; gap: 14px; padding: 22px; border-radius: 20px; background: rgba(255,255,255,.6); border: 1px solid rgba(var(--gold-rgb), .45); animation: msgin .4s both; scroll-margin-top: 70px; }
+.spos-d h4 { font: 700 22px/1.25 var(--display); letter-spacing: -.02em; text-transform: none; color: var(--ink); }
+.pk-komu { font-size: 16px; color: var(--text-mid); } .pk-komu b { color: var(--ink); }
+
+.pk-final { display: grid; gap: 10px; justify-items: start; padding: 24px; border-radius: 20px; background: var(--gold); color: var(--ink); }
+.pk-final-t { font: 700 22px/1.25 var(--display); letter-spacing: -.02em; }
+.pk-final p { font-size: 16px; }
+.pk-small { font-size: 14px; color: var(--text-dim); }
+
+@media (max-width: 900px) {
+  .primer { grid-template-columns: 1fr; }
+  .pk-ph { position: static; }
+  .pk-list { height: 440px; }
+  .spos-g { grid-template-columns: 1fr 1fr; }
+  .polya-g { grid-template-columns: 1fr 1fr; }
+  .voronki { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .pk-cena { grid-template-columns: 1fr; gap: 10px; }
+  .vor-r { grid-template-columns: 104px minmax(0, 1fr) 30px; font-size: 12.5px; }
+  .spos { min-height: 0; }
+}
+
+/* Страница-игра (пример Влада) */
+.igra { display: grid; gap: 14px; padding: 20px; border-radius: 22px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 50px rgba(27,18,48,.12); }
+.ig-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ig-head b { font: 700 21px/1.2 var(--display); letter-spacing: -.02em; } .ig-head span { font-size: 14px; color: var(--text-mid); }
+.ig-put { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.ig-put li { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 12px 8px; border-radius: 14px; background: #f3f0f8; color: var(--text-dim); font-size: 13px; font-weight: 600; line-height: 1.3; transition: background .5s, color .5s, transform .5s; }
+.ig-put li i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 700 13px var(--sans); font-style: normal; background: #e4def0; color: var(--text-dim); transition: background .5s, box-shadow .5s, color .5s; }
+.igra.vid .ig-put li.on { background: rgba(var(--gold-rgb), .14); color: var(--ink); }
+.igra.vid .ig-put li.on i { background: var(--gold-deep); color: #fff; box-shadow: 0 0 0 5px rgba(var(--gold-rgb), .2); }
+.ig-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ig-stat { display: grid; gap: 4px; padding: 14px; border-radius: 14px; background: #f7f5fb; border: 1px solid var(--line); }
+.ig-stat > span:first-child { font: 600 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); }
+.ig-stat b { font: 700 24px/1.1 var(--display); letter-spacing: -.02em; } .ig-stat small { font-size: 12.5px; color: var(--text-mid); }
+.ig-dots { display: flex; gap: 5px; margin: 6px 0 3px; } .ig-dots i { width: 16px; height: 16px; border-radius: 50%; background: #e4def0; transition: background .4s, transform .4s; }
+.igra.vid .ig-dots i.on { background: #ff8a3d; transform: scale(1.08); }
+.ig-vor { display: grid; gap: 8px; }
+.ig-zn { display: flex; flex-wrap: wrap; gap: 6px; }
+.ig-zn span { padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: #f1eef6; color: var(--text-faint); filter: grayscale(1); transition: background .4s, color .4s, filter .4s, transform .3s; }
+.igra.vid .ig-zn span.on { background: rgba(var(--gold-rgb), .2); color: var(--ink); filter: none; }
+.ig-biz { position: relative; display: grid; gap: 10px; padding: 16px; border-radius: 16px; border: 1px solid rgba(var(--gold-rgb), .45); background: #fcfbff; }
+.ig-biz h4 { font: 700 18px/1.25 var(--display); letter-spacing: -.01em; text-transform: none; color: var(--ink); } .ig-biz p { font-size: 13.5px; color: var(--text-mid); }
+.ig-btns { display: flex; flex-wrap: wrap; gap: 6px; } .ig-btns span { padding: 8px 13px; border-radius: 10px; background: var(--ink); color: var(--cream); font-size: 13px; font-weight: 700; }
+.ig-btns span:first-child { background: #25d366; color: #fff; }
+.ig-st { display: flex; flex-wrap: wrap; gap: 6px; }
+.ig-st button { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: #fff; font: 700 13px var(--sans); color: var(--text-mid); cursor: pointer; transition: background .25s, color .25s, border-color .25s, transform .15s; }
+.ig-st button:hover { transform: translateY(-1px); border-color: var(--gold-deep); }
+.ig-st button.ok { background: rgba(var(--gold-rgb), .16); color: var(--ink); border-color: transparent; }
+.ig-st button.ok::before { content: "✓ "; }
+.ig-st button.now { background: var(--gold-deep); color: #fff; border-color: var(--gold-deep); box-shadow: 0 6px 16px rgba(var(--gold-rgb), .4); }
+.ig-st button.otk.now { background: #8a8494; border-color: #8a8494; box-shadow: none; }
+.ig-hint { font-size: 12.5px; color: var(--text-dim); }
+.ig-salut { position: absolute; right: 14px; top: -16px; padding: 8px 14px; border-radius: 999px; background: #ffd34d; color: #3b2a00; font-weight: 800; font-size: 14px; box-shadow: 0 10px 24px rgba(255,180,0,.35); animation: salut 1.2s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes salut { 0% { transform: scale(.3) rotate(-8deg); opacity: 0; } 40% { transform: scale(1.12) rotate(3deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+.pk-m.a.igra { padding: 12px 14px; border-radius: 14px; background: rgba(123,92,240,.22); border: 1px solid rgba(203,189,255,.45); }
+@media (max-width: 700px) {
+  .ig-put { grid-template-columns: 1fr; } .ig-put li { grid-template-columns: 30px 1fr; justify-items: start; text-align: left; align-items: center; padding: 8px 10px; }
+  .ig-stats { grid-template-columns: 1fr 1fr; } .ig-stats .ig-stat:last-child { grid-column: span 2; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="klodik.js"></script>
+<script>
+const { useState, useEffect, useRef } = React;
+const html = htm.bind(React.createElement);
+
+function Shot({ src, alt, narrow, cap }) {
+  return html`<div class="shot">
+    <div class=${"frame" + (narrow ? " narrow" : "")}><img src=${src} alt=${alt} loading="lazy" /></div>
+    ${cap && html`<div class="cap">${cap}</div>`}
+  </div>`;
+}
+
+const boxStyle = (b) => ({ left: b.x + "%", top: b.y + "%", width: b.w + "%", height: b.h + "%" });
+
+// Снимок, на котором обведено одно место: куда нажать.
+function Pic({ src, alt, box, narrow, cap }) {
+  return html`<div class="shot">
+    <div class=${"frame" + (narrow ? " narrow" : "")}><img src=${src} alt=${alt} loading="lazy" />${box && html`<div class="box" style=${boxStyle(box)}></div>`}</div>
+    ${cap && html`<div class="cap">${cap}</div>`}
+  </div>`;
+}
+
+// Сообщение агенту с печатью по буквам и кнопкой «Скопировать».
+function Say({ who = "Вы пишете агенту", text, cmd }) {
+  const [n, setN] = useState(0);
+  const [ok, setOk] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    setN(0);
+    let t, started = false;
+    const go = () => { started = true; t = setInterval(() => setN((x) => (x >= text.length ? (clearInterval(t), x) : x + 2)), 22); };
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !started) go(); }, { threshold: .4 });
+    ref.current && io.observe(ref.current);
+    return () => { clearInterval(t); io.disconnect(); };
+  }, [text]);
+  const copy = () => { navigator.clipboard && navigator.clipboard.writeText(text).then(() => { setOk(true); setTimeout(() => setOk(false), 1500); }); };
+  return html`<div class="say" ref=${ref}>
+    <div class="who">${who}</div>
+    <div class=${"bubble" + (cmd ? " cmd" : "")}>${text.slice(0, n)}${n < text.length && html`<span class="caret"></span>`}</div>
+    <button class="copy" onClick=${copy}>${ok ? "Скопировано" : "Скопировать"}<i>${ok ? "✓" : "⧉"}</i></button>
+  </div>`;
+}
+
+const Tip = ({ t, children }) => html`<div class="tip"><b>${t || "Подсказка"}</b>${children}</div>`;
+const Warn = ({ t, children }) => html`<div class="warn"><b>${t || "Важно"}</b>${children}</div>`;
+const Why = ({ children }) => html`<div class="why"><b>Зачем</b>${children}</div>`;
+
+function Win({ tab, folder, name = "ai-sajty", right, msgs }) {
+  return html`<div class=${"win" + (right ? " hl-right" : "")}>
+    <div class="top"><i></i><i></i><i></i>
+      <div class="tabs"><b>Chat</b><b class=${tab ? "hl" : ""}>Code</b></div>
+    </div>
+    <div class="body">
+      <div class="side"><span></span><span></span><span style=${{ width: "70%" }}></span><span></span></div>
+      <div class="chat">
+        ${(msgs || []).map((m, i) => html`<div key=${i} class=${"msg" + (m.a ? " a" : "")}>${m.t}</div>`)}
+        <div class="input"><span style=${{ color: "#7c7c88" }}>Напишите сообщение…</span><span class=${"folder" + (folder ? " hl" : "")}>📁 ${name}</span></div>
+      </div>
+      <div class="right"><div class="h">Агент делает сайт</div><div class="d"></div><div class="c"></div><div class="c"></div></div>
+    </div>
+  </div>`;
+}
+
+// Клодик: живой персонаж агента (klodik.js), тот же, что в панели справа.
+function Klodik({ state, cls = "" }) {
+  const ref = useRef(null), k = useRef(null);
+  useEffect(() => { k.current = mountKlodik(ref.current, { gsap }); return () => k.current.destroy(); }, []);
+  useEffect(() => { k.current && k.current.set(state); }, [state]);
+  return html`<div class=${"klodik " + cls} ref=${ref} aria-hidden="true"></div>`;
+}
+
+// Клодик ведёт по шагам: на каждом шаге своё настроение и одна фраза.
+function KlGuide({ kl }) {
+  if (!kl) return null;
+  return html`<div class="kl-guide"><${Klodik} state=${kl[0]} cls="kl-small" /><div class="kl-say" key=${kl[1]}>${kl[1]}</div></div>`;
+}
+
+const HERO_SAY = [["ishchet", "Ищу бизнесы без сайта…"], ["sobiraet", "Собираю контакты…"], ["zhdet", "Пишу первые сообщения…"], ["gotovo", "Готова страница-игра"]];
+function HeroKlodik() {
+  const [n, setN] = useState(0);
+  useEffect(() => { const t = setInterval(() => setN((x) => (x + 1) % HERO_SAY.length), 4200); return () => clearInterval(t); }, []);
+  return html`<div class="hero-kl"><div class="kl-say big" key=${n}>${HERO_SAY[n][1]}</div><${Klodik} state=${HERO_SAY[n][0]} cls="kl-big" /></div>`;
+}
+
+const TEKSTY = {"t-helper": "Ты — «Первый клиент», помощник Влада Яско (instagram.com/vlad_yasko). Найди в интернете реальные бизнесы, которым нужен сайт, собери их открытые контакты и подготовь мне сообщения. Писать им буду я, со своего телефона. Ты никому ничего не отправляешь — даже если у тебя есть доступ к моей почте или мессенджерам.\n\nЯ новичок и, может быть, с телефона. Обращайся на «ты», пиши коротко, без терминов, на моём языке.\n\nЧто я предлагаю бизнесу. Сайты я собираю агентом «AI-сайты»: github.com/svettutest/ai-sajty — если можешь, открой и прочитай README и shablony/spisok.md. Агент собирает сайт на готовом шаблоне: прокат авто — автопарк с фильтрами, калькулятор аренды, бронь в мессенджер; салон красоты или один мастер — цены по направлениям, подбор времени, запись в мессенджер; стоматология — цены, своя страница у каждой услуги, запись на приём. Цены, фото и отзывы на сайте — только настоящие, от самого бизнеса. Агент работает в программе Claude на компьютере, на вкладке Code, с платной подпиской, и сам помогает выложить сайт по ссылке. Предлагай бизнесу только то, что агент правда умеет.\n\n1. ВОПРОСЫ. Задай четыре вопроса, по одному за раз, с вариантами под цифрами — я отвечу цифрой.\nВопрос 1. Где ищем? Город и район — напишу словами. Можно другой город или страну.\nВопрос 2. Какая ниша? 1 — стоматология, 2 — салон красоты или косметология, 3 — прокат авто, 4 — другое (напишу), 5 — посоветуй. Под первые три у агента есть готовые шаблоны.\nВопрос 3. Куда мне удобно писать? Можно несколько цифр: 1 — WhatsApp, 2 — Viber, 3 — Telegram, 4 — Instagram, 5 — почта, 6 — звонить.\nВопрос 4. Как меня зовут и как писать обо мне: 1 — «я сделала», 2 — «я сделал»?\n\n2. ПОИСК. Найди 5 подходящих бизнесов. Напишу «ещё» — найди следующие 5, без повторов. Для этого нужен поиск в интернете. Если ты не можешь искать — скажи: «Включи поиск: нажми «+» или значок с ползунками под полем ввода и выбери Web search», — и жди.\nИщи на языке этого города, разными способами:\n— поиск «ниша + город + район»;\n— местные каталоги врачей, салонов и компаний с отзывами, которые популярны в этой стране;\n— сайты самих бизнесов, страница «Контакты»;\n— страницы в Instagram и Facebook: «ниша + город + instagram».\nКто подходит: живой бизнес с отзывами, у которого нет сайта, сайт не открывается или нет онлайн-записи — только звонок или директ. Сети и большие клиники с хорошими сайтами пропускай.\nGoogle Карт ты не видишь. Поэтому «сайта нет» значит «не нашёл в поиске» — так и пиши, а в конце попроси меня проверить кнопку «Сайт» в Google Картах. Пришлю названия или скрины из Google Карт — проверь эти бизнесы.\n\n3. КОНТАКТЫ. Бери только то, что бизнес сам указал открыто: телефон, WhatsApp, Viber, Telegram, Instagram, почта, сайт. Рядом с каждым контактом — ссылка, где ты его нашёл. Номер бери со страницы, которую ты сам открыл, или если он совпал в двух местах; номера расходятся — дай оба и пометь «проверь». Ничего не выдумывай и не достраивай: не нашёл — пиши «нет». Отметь, номер мобильный или городской. WhatsApp и Viber — если бизнес сам их указал или номер мобильный; тогда дай ссылку wa.me/номер — цифры с кодом страны, без «+» и пробелов. Личные номера сотрудников не бери.\nПо каждому бизнесу — 4 строки:\n— название и район; рейтинг, число отзывов и когда был последний — с названием сайта, где ты это видел;\n— что с сайтом — одно из: «сайта не нашёл», «сайт не открылся», «нет онлайн-записи», «нет WhatsApp на сайте», «на сайте последний год — 20хх». Про внешний вид и версию для телефона не пиши: ты их не видишь;\n— контакты со ссылками;\n— куда писать первым и почему. Если ни одного моего канала нет — не выбрасывай бизнес: дай текст для звонка и подскажи найти его Instagram по названию.\nНет отзывов больше двух лет — ставь в конец с пометкой «проверь, работает ли».\n\n4. ПЛАН НА ДЕНЬ. Мессенджеры наказывают за поток сообщений незнакомым. За жалобы на спам блокируют все. WhatsApp ещё считает сообщения незнакомым без ответа и может на время запретить писать новым людям. Telegram после жалоб несколько дней разрешает писать только тем, у кого твой номер в контактах. В Instagram незнакомому уходит одно сообщение и только текст, пока он не примет запрос. Поэтому:\n— первая неделя: до 10 новых бизнесов в день, всего;\n— дальше, если отвечают и никто не жалуется, — до 10 в день в каждый мессенджер, не больше;\n— пиши и звони в рабочие часы этой страны, с учётом обеда, выходных и праздников; с перерывами, не подряд;\n— каждое сообщение своё, с деталью именно про этот бизнес;\n— не ответили — одно напоминание через 2 рабочих дня, и всё; в Instagram — только если приняли запрос.\nРаспиши по времени, кому и куда писать или звонить сегодня, — только по каналам, которые правда нашлись.\n\n5. СООБЩЕНИЯ. Каждому бизнесу — первое сообщение в его канал:\n— до 5 строк, на «вы», на языке города, от моего имени и в моём роде;\n— одна деталь про этот бизнес: отзывы, рейтинг или чего не хватает;\n— без ссылок и картинок — ссылку пришлю, когда ответят;\n— смысл: «могу бесплатно сделать для вас черновик сайта — показать пример?». «Черновик уже готов» пиши, только если я скажу, что он правда готов;\n— для почты добавь тему письма; для звонка — 3–4 фразы, цель звонка — попросить WhatsApp или почту, чтобы прислать пример.\nКаждое сообщение — отдельным блоком кода, чтобы была кнопка «Копировать».\nИ подскажи: черновики для 2–3 лучших бизнесов собери заранее агентом «AI-сайты» — дай ему название, адрес, услуги, цены и ссылку на старый сайт или страницу в соцсетях, если есть.\nВсё из шагов 3–5 дай обычным текстом — его видно в любом Claude.\n\n6. СТРАНИЦА-ИГРА «Путь к первому клиенту» — бонус. После текста сделай интерактивную страницу (артефакт) — мою мини-CRM. Светлая и красивая, крупный шрифт, большие кнопки, удобно и с телефона, и с компьютера. На ней:\n— путь из 5 ступеней, каждая загорается, когда шаг сделан: 10 первых сообщений → первый ответ → первое «хотят демо» (демо — бесплатный черновик сайта) → первое демо отправлено → первый клиент;\n— задание дня: минимум 2 новых сообщения, максимум 10 — на десятом скажи «на сегодня хватит». В день, когда бизнесы не работают, задание другое — подготовить сообщения на завтра, с кнопкой «Сделано»;\n— серия: 7 кружков, по одному на день, цель — 7 дней подряд; цель недели — минимум 10 сообщений;\n— счётчики: написала или написал · ответили · хотят демо · клиенты — и два процента от всех, кому я написала или написал: сколько ответили (отказ — тоже ответ) и сколько захотели демо;\n— значки, которые загораются с маленьким праздником: первое сообщение, первый ответ, первое «хотят демо», 3 дня подряд, 10 за неделю, 7 дней подряд, первый клиент;\n— карточка на каждый бизнес: название, район, рейтинг; контакты кнопками — позвонить, WhatsApp (ссылка wa.me с готовым текстом), Telegram, Instagram, почта (с темой и текстом), сайт; сообщение с кнопкой «Скопировать»; статус — «Написала» (или «Написал»), «Ответили», «Хотят демо», «Демо отправлено», «Клиент», «Отказ»; дата, когда написала или написал, и дата напоминания.\nОтметки сохраняй между заходами, если страница так умеет (в платном Claude на сайте и в программе для компьютера умеет). Не умеет — скажи об этом одной фразой и обновляй страницу по моим сообщениям в чат: «написала Вишне», «Вишня ответила». На «ещё» добавляй новых в эту же страницу, а когда карточки кончаются — подскажи написать «ещё». Кнопки ничего не отправляют, только открывают мессенджер или почту — отправляю я. Не получается сделать страницу — дай вместо неё таблицу текстом: бизнес · канал · когда написала или написал · ответ · дата напоминания. Файл Excel делай, только если попрошу.\n\n7. КАЖДОЕ УТРО. В конце первой выдачи спроси: «Хочешь, чтобы каждое утро тебя ждали 5 новых бизнесов и задание дня?» Если я отвечу «да»:\n— умеешь ставить запланированные задачи (в платном Claude они есть) — поставь задачу на каждое утро, в 9:00 по моему времени. Задача не видит этот чат, поэтому впиши в неё всё: город, нишу, мои каналы, имя и род, правила из этого текста и названия уже найденных бизнесов, чтобы не повторяться. Каждое утро — новое направление: соседний район, потом соседняя ниша. В конце пусть напоминает: «Скопируй это в чат со страницей-игрой — добавлю их туда»;\n— не умеешь — скажи прямо и предложи поставить будильник на 9:00 с подписью «Первый клиент». Утром я напишу сюда «доброе утро» — найди 5 новых в новом направлении, добавь их на страницу и дай задание дня и мою серию.\n\n8. ДАЛЬШЕ. Пришлю ответ бизнеса — дай 2 коротких варианта, что ответить, и отметь ответ на странице. Захотели демо — подскажи отправить пример: сайт, который я собрала или собрал агентом, или его скрин. Спросили цену — ориентир от $250 за сайт, первому клиенту можно уступить ради отзыва; скажи, что входит в цену. «Дорого» — предложи проще: одну страницу с услугами, ценами и записью. «Не надо» или грубость — вежливо попрощайся.\n\nПравила: не обещай бизнесу того, что нельзя проверить, например «клиентов станет вдвое больше», и не обещай мне заработка. Не советуй массовые рассылки, покупку баз и программы для автоматической отправки. Если чего-то не умеешь — скажи прямо и предложи, как сделать иначе. Начни с вопроса 1.", "m1": "Добрый день! Меня зовут [имя], я делаю сайты для [ниша] в [город].\nСмотрю вашу страницу на Google Картах: [число] отзывов и рейтинг [4,8] — видно, что вас любят клиенты.\nОдно бросается в глаза: [записаться можно лишь по телефону / сайта нет / сайт плохо открывается с телефона].\nУ меня готов для вас черновик сайта — бесплатно, просто чтобы показать, как это может выглядеть. Показать?", "m2": "Вот черновик: [ссылка].\nПосмотрите с телефона — так его увидят ваши клиенты. Тексты, фото и цены поменяю под вас.\nЕсли понравится — доделаю за [цена]: ваши фото и цены, онлайн-запись, адрес на карте. Если нет — ничего страшного, спасибо, что посмотрели.", "m3": "[Имя], успели посмотреть сайт? Если что-то не нравится, скажите прямо — я переделаю. Ссылка будет работать до конца недели, потом я её отключу.", "m4": "Доделать под вас — [цена]. В неё входит: ваши фото и тексты, услуги и цены, кнопка записи, адрес и телефон.\nМожно так: половину — когда начинаем, половину — когда всё понравится.", "m5": "Потому что основная работа уже сделана. Я делаю сайты для [ниша] в [город], и ваш был в моём списке. Мне осталось только подстроить его под вас.", "m6": "Понимаю. Могу сделать проще: одна страница — ваши услуги, цены и кнопка записи. Это [цена поменьше]. Главное, чтобы клиенты могли записаться сами, без звонка.", "m7": "Отлично, что есть! Посмотрите для сравнения, как работает запись в моём варианте — два нажатия с телефона. Если ваш сайт устраивает — пусть ссылка останется у вас на будущее.", "m9": "Добрый день! Меня зовут [имя], я делаю сайты. Смотрю ваш сайт — он уже устарел, особенно с телефона. У меня готов для вас новый вариант — бесплатно, без подвохов, просто гляньте. Куда удобнее прислать ссылку: в Telegram, Viber или на почту?", "m8": "Хорошо, спасибо, что ответили! Если понадобится — пишите, с радостью помогу. Хорошего дня!", "st1": "Новое дело: делаю сайты для бизнеса с помощью AI! Вот один из первых — для [ниша]. Хочу сделать ещё три — бесплатно, для портфолио. Знаете бизнес, которому нужен сайт? Напишите мне.", "st2": "Делаю сайты для трёх сфер:\n🦷 стоматологии\n💅 салоны красоты и косметологии\n🚗 прокат авто\nПервым трём — бесплатно, для портфолио. Кому интересно — напишите «хочу», покажу пример.", "st3": "Было → стало. Слева — старый сайт [кого], справа — новый, который получился за вечер с помощью AI. Если у вас или знакомых свой бизнес и сайт устарел — напишите, сделаю черновик бесплатно.", "st4": "Спасибо, что откликнулись! Расскажите в двух словах про ваш бизнес и пришлите ссылку на ваш сайт или Instagram — сделаю черновик и покажу.", "s0": "Добрый день! Меня зовут [имя], я делаю сайты. Вижу вашу рекламу в Google — значит, вы вкладываетесь в клиентов. Но сайт, на который ведёт реклама, уже устарел, особенно с телефона. У меня готов для вас обновлённый вариант — бесплатно, без подвохов. Можно пришлю ссылку?", "s1": "Привет, [имя]! Я осваиваю новое дело: делаю сайты для бизнеса с помощью AI. Собираю первые работы — трём первым делаю черновик сайта бесплатно. Может, тебе или кому-то из твоих знакомых с бизнесом это пригодится? Спасибо за любой совет!", "s2": "Здравствуйте, [имя]! Давно к вам хожу. Сейчас осваиваю создание сайтов с помощью AI, и у меня готов для вас черновик сайта — для своего портфолио, бесплатно. Можно покажу? Если понравится — доделаю под вас.", "s3": "Добрый день! Я живу рядом и делаю сайты для местных бизнесов. У меня есть черновик и для вас — можно покажу с телефона? Это минута.\n(показываешь)\nЕсли понравится — доделаю под вас: ваши фото, цены и онлайн-запись. Можно оставлю свой номер для владельца?", "s4": "Соседи, добрый день! Я осваиваю создание сайтов с помощью AI и хочу помочь трём местным бизнесам: сделаю сайт с онлайн-записью бесплатно, для своего портфолио. Если у вас своё дело в нашем районе — салон, мастерская, кафе — напишите мне в личку.", "s5": "Осваиваю новое дело: за один вечер с помощью AI получился сайт для бизнеса. Вот он. Хочу сделать ещё три таких для знакомых предпринимателей — черновик бесплатно. Если у вас или ваших друзей своё дело — напишите мне.", "s6": "Привет! Я делаю сайты для малого бизнеса с помощью AI. У тебя много клиентов-предпринимателей. Если кому-то нужен сайт или онлайн-запись — порекомендуй меня, а я поделюсь: [процент] от оплаты твои. Пришлю короткий текст, который удобно переслать.", "s7": "Спасибо, что доверились! Если всё нравится — напишите, пожалуйста, пару предложений отзыва. И если знаете кого-то с похожим бизнесом — подскажите, кому ещё может пригодиться такой сайт. Сделаю им черновик бесплатно, как вам.", "s8": "Коллеги, у меня теперь есть AI-помощник: он отвечает клиентам и записывает их, пока я работаю. Если интересно — покажу, как это выглядит, и помогу поставить вам."};
+// «Как получить первого клиента», подарок Влада. Текст Влада без правок: артефакт 18.12, обновлён им в эфире ~19:48 (страница-игра, утро). Раскладка по шагам гайда «AI-сайты».
+// Тексты для копирования лежат в TEKSTY (вставляет sobrat.py из teksty.json, символ в символ как у Влада).
+
+const Kur = ({ cls = "", style }) => html`<svg class=${"kur " + cls} style=${style} viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 12-7 .8L8.6 21z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const Bar = ({ t }) => html`<div class="sc-bar"><i></i><i></i><i></i>${t}</div>`;
+
+// Видно ли блок на экране (для проигрывания и полосок).
+function useVidno(ref, porog = .3) {
+  const [v, setV] = useState(false);
+  useEffect(() => { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setV(true); }, { threshold: porog }); ref.current && io.observe(ref.current); return () => io.disconnect(); }, []);
+  return v;
+}
+
+// Кнопка «Скопировать».
+function Copy({ text, label = "Скопировать" }) {
+  const [ok, setOk] = useState(false);
+  const go = () => { navigator.clipboard && navigator.clipboard.writeText(text).then(() => { setOk(true); setTimeout(() => setOk(false), 1600); }); };
+  return html`<button class="copy" onClick=${go}>${ok ? "Скопировано" : label}<i>${ok ? "✓" : "⧉"}</i></button>`;
+}
+
+// Своё имя, ниша, город и цена: впиши один раз, подставятся во все сообщения.
+const POLYA = [["ya", "Твоё имя", "Оля"], ["nisha", "Ниша", "салонов красоты"], ["gorod", "Город", "Киеве"], ["cena", "Цена", "$250"]];
+function usePolya() {
+  const [f, setF] = useState(() => { try { return JSON.parse(localStorage.getItem("pk-polya")) || {}; } catch (e) { return {}; } });
+  useEffect(() => {
+    const on = () => { try { setF(JSON.parse(localStorage.getItem("pk-polya")) || {}); } catch (e) {} };
+    addEventListener("pk-polya", on); return () => removeEventListener("pk-polya", on);
+  }, []);
+  const set = (k, v) => { const n = { ...f, [k]: v }; setF(n); localStorage.setItem("pk-polya", JSON.stringify(n)); dispatchEvent(new Event("pk-polya")); };
+  return [f, set];
+}
+function Polya() {
+  const [f, set] = usePolya();
+  return html`<div class="polya">
+    <div class="polya-h">Впиши своё, и оно встанет в квадратные скобки</div>
+    <div class="polya-g">${POLYA.map(([k, l, p]) => html`<label key=${k}><span>${l}</span><input value=${f[k] || ""} placeholder=${p} onInput=${(e) => set(k, e.target.value)} /></label>`)}</div>
+  </div>`;
+}
+// Делит текст на куски: подставленное своё, пустая скобка, обычный текст.
+function kuski(t, f) {
+  const z = { "Меня зовут [имя]": ["ya", "Меня зовут "], "[ниша]": ["nisha", ""], "[город]": ["gorod", ""], "[цена]": ["cena", ""] };
+  const out = [];
+  t.split(/(Меня зовут \[имя\]|\[[^\]]+\])/).forEach((x) => {
+    if (!x) return;
+    const m = z[x];
+    if (m && f[m[0]] && f[m[0]].trim()) { m[1] && out.push([0, m[1]]); out.push([1, f[m[0]].trim()]); }
+    else if (m && m[1]) { out.push([0, m[1]]); out.push([2, "[имя]"]); }
+    else if (/^\[.*\]$/.test(x)) out.push([2, x]);
+    else out.push([0, x]);
+  });
+  return out;
+}
+function Shablon({ who = "Ты пишешь", t }) {
+  const [f] = usePolya();
+  const k = kuski(t, f);
+  return html`<div class="say pk-say">
+    <div class="who">${who}</div>
+    <div class="bubble" key=${t}>${k.map(([v, x], n) => v === 1 ? html`<b key=${n} class="fill">${x}</b>` : v === 2 ? html`<b key=${n} class="pk-need">${x}</b>` : x)}</div>
+    <${Copy} text=${k.map((x) => x[1]).join("")} />
+  </div>`;
+}
+// Кнопки-переключатели.
+const Chips = ({ items, i, set }) => html`<div class="chips">${items.map((x, n) => html`<button key=${n} class=${"chip" + (n === i ? " on" : "")} onClick=${() => set(n)}>${x}</button>`)}</div>`;
+
+// Текст помощника: свёрнут, разворачивается, копируется целиком.
+function Pomoshchnik() {
+  const [open, setOpen] = useState(false);
+  return html`<div class="pomo">
+    <div class="pomo-top"><div><div class="who">Текст помощника</div><div class="pomo-name">«Первый клиент»</div></div><${Copy} text=${TEKSTY["t-helper"]} label="Скопировать текст" /></div>
+    <div class=${"pomo-t" + (open ? " open" : "")}>${TEKSTY["t-helper"]}</div>
+    <button class="pomo-more" onClick=${() => setOpen(!open)}>${open ? "Свернуть" : "Показать весь текст"}</button>
+  </div>`;
+}
+
+// Экраны Claude: вставить текст и включить поиск.
+const Vstavit = () => html`<div class="sc sc-cl"><${Bar} t="Claude · новый чат" /><div class="pole" style=${{ color: "#ececec", paddingRight: "64px" }}>Ты — «Первый клиент», помощник из марафона Влада Яско. Найди в интернете реальные бизнесы…<div class="otpr hl">↑</div><${Kur} style=${{ right: "8px", bottom: "0" }} /></div></div>`;
+const Poisk = () => html`<div class="sc sc-cl"><${Bar} t="Claude" /><div class="pole">Напишите сообщение…</div><div class="niz"><span class="hl">+</span><span>⚙︎</span></div><div class="menu"><div class="hl pk-ws">🌐 Web search<span class="pk-tgl"></span><${Kur} cls="v" /></div></div></div>`;
+
+// Как это выглядит: пример Влада проигрывается сам.
+const PRIMER = [
+  { a: 1, t: "Где ищем? Город и район" }, { t: "Киев, Оболонь" },
+  { a: 1, t: "Какая ниша?\n1 — стоматология · 2 — салон или косметология · 3 — прокат авто · 4 — другое · 5 — посоветуй" }, { t: "2" },
+  { a: 1, t: "Куда тебе удобно писать?\n1 — WhatsApp · 2 — Viber · 3 — Telegram · 4 — Instagram · 5 — почта · 6 — звонить" }, { t: "1, 4" },
+  { a: 1, t: "Как тебя зовут? 1 — «я сделала» · 2 — «я сделал»" }, { t: "Оля, 1" },
+  { a: 1, card: 1, t: "1 из 5: студия маникюра «Вишня» , ★4,9, 312 отзывов.\nХромает: сайта нет, запись только в директ.\nКонтакты: WhatsApp (номер мобильный), Instagram — ссылки, где нашёл.\nПисать: в WhatsApp." },
+  { a: 1, t: "План на сегодня: утром — 3 в WhatsApp, вечером — 2 в Instagram. С перерывами, не подряд. Напишешь «ещё» — найду следующие 5." },
+  { a: 1, t: "Сообщение: Добрый день! Посмотрела вашу страницу на Google Картах: 312 отзывов и 4,9 — видно, что к вам возвращаются. Заметила, что записаться можно только через директ. Могу бесплатно сделать для вас черновик сайта с онлайн-записью — показать пример?" },
+  { a: 1, igra: 1, t: "Готова страница-игра «Путь к первому клиенту»: отмечай там, кому написала и кто ответил. Задание на сегодня — 2 сообщения." },
+];
+const WA_OUT = "Добрый день! Посмотрела вашу страницу на Google Картах: 312 отзывов и 4,9 — видно, что к вам возвращаются. Заметила, что записаться можно только через директ. Могу бесплатно сделать для вас черновик сайта с онлайн-записью — показать пример?";
+const SOVET = "Отлично! Отправь пример — сайт, который ты собрала агентом «AI-сайты», — и напиши: «Вот пример. Для вас сделаю такой же — с вашими фото, ценами и записью, бесплатно. Сделать?»";
+function Primer() {
+  const ref = useRef(null), list = useRef(null), vid = useVidno(ref, .25);
+  const [n, setN] = useState(0), [raz, setRaz] = useState(0);
+  const VSEGO = PRIMER.length + 3;
+  useEffect(() => {
+    if (!vid) return; setN(0);
+    let k = 0; const t = setInterval(() => { k++; setN(k); if (k >= VSEGO) clearInterval(t); }, 1150);
+    return () => clearInterval(t);
+  }, [vid, raz]);
+  useEffect(() => { const l = list.current; l && l.scrollTo({ top: l.scrollHeight, behavior: "smooth" }); }, [n]);
+  const pechat = n < PRIMER.length && PRIMER[n] && PRIMER[n].a;
+  return html`<div class="primer" ref=${ref}>
+    <div class="pk-cl">
+      <${Bar} t="Claude" />
+      <div class="pk-list" ref=${list}>
+        ${PRIMER.slice(0, n).map((m, k) => html`<div key=${k} class=${"pk-m" + (m.a ? " a" : "") + (m.card ? " card" : "") + (m.igra ? " igra" : "")}>${m.t}</div>`)}
+        ${pechat && html`<div class="pk-m a dots"><i></i><i></i><i></i></div>`}
+        ${n >= VSEGO && html`<div class="pk-m">Ответили: «Покажите»</div>`}
+        ${n >= VSEGO && html`<div class="pk-m a">${SOVET}</div>`}
+      </div>
+    </div>
+    <div class="pk-ph">
+      <div class="phone"><div class="notch"></div><div class="tg-chat">
+        <div class="tg-head"><div class="av vc">В</div><div><b>Студия «Вишня»</b><small>WhatsApp</small></div></div>
+        <div class="tg-list">
+          ${n > PRIMER.length && html`<div class="msg out">${WA_OUT}</div>`}
+          ${n === PRIMER.length + 1 && html`<div class="msg in dots"><i></i><i></i><i></i></div>`}
+          ${n > PRIMER.length + 1 && html`<div class="msg in">Покажите</div>`}
+        </div>
+        <div class="tg-input">Отправляешь со своего телефона</div>
+      </div></div>
+      <button class="btn btn-ghost pk-again" onClick=${() => setRaz(raz + 1)}>↻ Показать ещё раз</button>
+    </div>
+  </div>`;
+}
+
+
+// Бонус: пример страницы-игры Влада. Статусы на карточке можно нажимать: загораются ступени пути и значки.
+const PUT = ["10 первых сообщений", "Первый ответ", "Первое «хотят демо»", "Первое демо отправлено", "Первый клиент"];
+const STATUSY = ["Написала", "Ответили", "Хотят демо", "Демо отправлено", "Клиент", "Отказ"];
+const ZNACHKI = ["✉️ Первое сообщение", "💬 Первый ответ", "🔥 3 дня подряд", "🎯 10 за неделю", "7 дней подряд", "🏆 Первый клиент"];
+function Igra() {
+  const ref = useRef(null), vid = useVidno(ref, .2);
+  const [st, setSt] = useState(2), [pr, setPr] = useState(0);
+  const otkaz = st === 5, klient = st === 4 ? 1 : 0;
+  const stupeni = otkaz ? 3 : Math.max(3, st + 1);
+  const vybrat = (n) => { setSt(n); if (n === 4) setPr((x) => x + 1); };
+  const sostoyanie = (n) => otkaz ? (n < 2 ? "ok" : n === 5 ? "now" : "") : (n < st ? "ok" : n === st ? "now" : "");
+  const ryady = [["написала", 100, 12], ["ответили · 25%", 25, 3], ["хотят демо · 8%", 8.3, 1], ["клиент", klient ? 8.3 : 0, klient]];
+  return html`<div class=${"igra" + (vid ? " vid" : "")} ref=${ref}>
+    <div class="ig-head"><b>Путь к первому клиенту</b><span>Оля · Киев, Оболонь</span></div>
+    <ol class="ig-put">${PUT.map((t, k) => html`<li key=${k} class=${k < stupeni ? "on" : ""} style=${{ transitionDelay: k * .12 + "s" }}><i>${k + 1}</i><span>${t}</span></li>`)}</ol>
+    <div class="ig-stats">
+      <div class="ig-stat"><span>Задание дня</span><b>2 из 2</b><small>можно до 10</small></div>
+      <div class="ig-stat"><span>Серия</span><span class="ig-dots">${[0, 1, 2, 3, 4, 5, 6].map((k) => html`<i key=${k} class=${k < 4 ? "on" : ""} style=${{ transitionDelay: .3 + k * .1 + "s" }}></i>`)}</span><small>4 дня из 7</small></div>
+      <div class="ig-stat"><span>Неделя</span><b>12 из 10</b><small>цель есть</small></div>
+    </div>
+    <div class="ig-vor">${ryady.map(([l, w, n], k) => html`<div key=${k} class=${"vor-r" + (k === 2 ? " vor-win" : "")}><span>${l}</span><span class="vor-b"><i style=${{ width: (vid ? w : 0) + "%", transitionDelay: k * .15 + "s" }}></i></span><b>${n}</b></div>`)}</div>
+    <div class="ig-zn">${ZNACHKI.map((t, k) => html`<span key=${k} class=${k < 4 || (k === 5 && klient) ? "on" : ""}>${t}</span>`)}</div>
+    <div class="ig-biz">
+      ${pr > 0 && klient ? html`<div class="ig-salut" key=${pr}>🏆 Первый клиент!</div>` : null}
+      <h4>Студия маникюра «Вишня»</h4>
+      <p>Оболонь · ★4,9 · написала в понедельник · напомнить в среду</p>
+      <div class="ig-btns"><span>WhatsApp</span><span>Позвонить</span><span>Instagram</span><span>Скопировать</span></div>
+      <div class="ig-st">${STATUSY.map((t, k) => html`<button key=${k} class=${sostoyanie(k) + (k === 5 ? " otk" : "")} onClick=${() => vybrat(k)}>${t}</button>`)}</div>
+      <div class="ig-hint">Нажимай статусы: так на странице отмечаешь шаги</div>
+    </div>
+  </div>`;
+}
+
+// Готовые сообщения на каждый случай.
+const SLUCHAI = [
+  ["Первое сообщение", "Бизнесу без сайта или со слабым сайтом. Сначала собери черновик агентом — тогда «готов» правда. Без ссылки — ссылку отправишь, когда ответят.", "m1"],
+  ["Когда ответили «покажите»", "Отправляешь ссылку на черновик.", "m2"],
+  ["Если молчат два дня", "Одно мягкое напоминание. Больше не пиши.", "m3"],
+  ["«Сколько стоит?»", "Называешь цену спокойно и сразу говоришь, что в неё входит.", "m4"],
+  ["«Почему так дёшево?»", "Так отвечает Влад.", "m5"],
+  ["«Дорого»", "Предлагаешь проще, а не уговариваешь.", "m6"],
+  ["«У нас уже есть сайт»", "Не спорь — оставь черновик для сравнения.", "m7"],
+  ["Если звонишь", "Кому легче голосом. Так звонил Влад.", "m9"],
+  ["«Не надо»", "Вежливо прощаешься. Отказ — это нормально, переходи к следующему.", "m8"],
+];
+function Sluchai() {
+  const [i, setI] = useState(0); const s = SLUCHAI[i];
+  return html`<div class="pk-blok"><${Chips} items=${SLUCHAI.map((x) => x[0])} i=${i} set=${setI} />
+    <p class="pk-opis" key=${i}>${s[1]}</p><${Shablon} t=${TEKSTY[s[2]]} /></div>`;
+}
+
+// Сколько писать в день.
+const KANALY = [
+  ["WhatsApp и Viber", ["Пиши туда, где бизнес сам указал WhatsApp или Viber, или на мобильный номер. Городской номер — для звонка. Каждое сообщение — своё, с деталью про этот бизнес, а не копия.", "WhatsApp следит за сообщениями незнакомым, на которые не отвечают: у предела он предупреждает, а потом может на время запретить писать новым людям."]],
+  ["Telegram", ["Пиши, если у бизнеса есть ник @… на сайте или в профиле. Найти по номеру телефона получается не всегда — это зависит от настроек человека.", "Если на тебя пожалуются «спам», Telegram на несколько дней разрешит писать только тем, у кого твой номер в контактах. Проверить себя — бот @SpamBot."]],
+  ["Instagram", ["Незнакомому уходит одно сообщение и только текст, пока он не примет запрос. Поэтому первое сообщение — без картинок и ссылок, но с вопросом в конце.", "Сообщение падает в «Запросы», его могут увидеть не сразу. Не пиши всем одно и то же: за это блокируют."]],
+  ["Почта и звонок", ["Почта — самый спокойный канал: письмо читают, когда удобно. Пиши каждому отдельно, с темой про их бизнес.", "Звонить можно без лимитов — в рабочие часы, не в обед и не в час пик. Что сказать — в сообщении «Если звонишь» выше."]],
+];
+function Kanaly() {
+  const [i, setI] = useState(0);
+  return html`<div class="pk-blok"><${Chips} items=${KANALY.map((x) => x[0])} i=${i} set=${setI} />
+    <div class="pk-kanal" key=${i}>${KANALY[i][1].map((p, k) => html`<p key=${k}>${p}</p>`)}</div></div>`;
+}
+
+// Сторис.
+const STORIS = [
+  ["Новое дело", "Скрин сайта, который собрал твой агент, и этот текст.", "st1"],
+  ["Три сферы", "Скрин одного или нескольких сайтов агента.", "st2"],
+  ["Было — стало", "Старый сайт и новый рядом. Чужой бизнес показывай только с разрешения владельца.", "st3"],
+  ["Когда написали «хочу»", "Отвечаешь в личке.", "st4"],
+];
+function Storis() {
+  const [i, setI] = useState(0); const s = STORIS[i];
+  return html`<div class="pk-blok"><${Chips} items=${STORIS.map((x) => x[0])} i=${i} set=${setI} />
+    <p class="pk-opis" key=${i}>${s[1]}</p><${Shablon} who=${i === 3 ? "Ты отвечаешь" : "Текст к скрину"} t=${TEKSTY[s[2]]} /></div>`;
+}
+
+// Чего ждать: воронки Влада (Киев, Лидс).
+const VORONKI = [
+  ["Киев, окна — прогон 12 сентября", [["найдено", 20], ["написали", 15], ["ответили", 15], ["захотели посмотреть", 2], ["купили", 1]]],
+  ["Лидс, Англия, кровля — первая попытка", [["найдено", 15], ["написали", 13, "≈13"], ["ответили", 8, "≈8"], ["захотели посмотреть", 0], ["купили", 0]]],
+];
+function Voronki() {
+  const ref = useRef(null), vid = useVidno(ref);
+  return html`<div class="voronki" ref=${ref}>${VORONKI.map(([z, rows], k) => html`<div class="vor" key=${k}><div class="vor-z">${z}</div>
+    ${rows.map(([l, n, s], j) => html`<div key=${j} class=${"vor-r" + (j === rows.length - 1 && n > 0 ? " vor-win" : "")}><span>${l}</span><span class="vor-b"><i style=${{ width: (vid ? n / 20 * 100 : 0) + "%", transitionDelay: j * .18 + "s" }}></i></span><b>${s || n}</b></div>`)}
+  </div>`)}</div>`;
+}
+
+// Ещё 9 способов.
+const SPOSOBY = [
+  ["Кто уже платит за рекламу", "всем. Так Влад нашёл прокат авто.", ["Набери в Google нишу и город, например «прокат авто Киев».", "Посмотри сайты с пометкой «Реклама»: у кого сайт старый или неудобный с телефона.", "Отдай ссылку агенту «AI-сайты» — пусть соберёт новый вариант. Потом напиши владельцу."], "s0", "деньги на рекламу у них есть, а значит, и на сайт найдутся. Прокат авто ответил Владу: «Глянемо пізніше». Это нормальный первый ответ."],
+  ["Знакомые с бизнесом", "всем, у кого много знакомых — бывшие коллеги, соседи, родня, друзья детей.", ["Выпиши 20 человек, у кого своё дело или кто работает в бизнесе.", "Напиши каждому лично, а не рассылкой.", "Проси не купить, а совета: кому это может пригодиться."], "s1", "знакомые отвечают охотнее, чем чужие. Заказ часто приходит не сразу, а через совет: «спроси у соседа, у него салон»."],
+  ["Там, где ты уже клиент", "тем, кому неловко писать незнакомым.", ["Вспомни, куда ходишь: парикмахер, стоматолог, автосервис, кафе у дома.", "Посмотри их карточку на картах: есть ли сайт, как записаться.", "Собери черновик и покажи при следующем визите — или напиши."], "s2", "тебя уже знают — выслушают. Хороший способ получить первый отзыв и первый пример работы."],
+  ["Зайти лично с телефоном", "тем, кому легче говорить, чем писать. Так начинал Влад: заходил в магазин и предлагал продвижение.", ["Выбери 5 бизнесов на своей улице или в районе.", "Заранее собери черновик хотя бы для одного.", "Зайди в спокойное время, не в час пик, и покажи с телефона."], "s3", "владельца часто нет на месте — оставь номер и спроси, когда он бывает. Живой разговор запоминают лучше сообщения."],
+  ["Чаты и группы района", "тем, кто давно живёт в районе и сидит в чатах дома, ЖК или города.", ["Найди 3–5 местных групп в Telegram, Viber или Facebook.", "Прочитай правила: если реклама запрещена — сначала спроси админа.", "Опубликуй один пост и отвечай всем, кто напишет."], "s4", "бывает тишина, бывает пара сообщений в личку. Не публикуй одно и то же каждый день — за это удаляют из групп."],
+  ["Пост «было — стало» у себя", "тем, у кого есть Facebook, Instagram или статус в Viber и WhatsApp.", ["Сделай скрин своего первого сайта.", "Напиши коротко, как он получился.", "Предложи сделать такой же трём знакомым бизнесам."], "s5", "откликаются друзья и знакомые. Вопрос «а мне так можно?» — это и есть первый разговор о заказе."],
+  ["Партнёры, у которых уже есть клиенты", "тем, кто знаком с бухгалтером, фотографом, рекламщиком, типографией или риелтором — с теми, к кому ходит малый бизнес.", ["Выпиши 5 таких знакомых.", "Предложи процент за рекомендацию.", "Дай им короткий текст, который удобно переслать клиентам."], "s6", "не быстро. Зато один хороший партнёр может советовать тебя снова и снова."],
+  ["Рекомендация от первого клиента", "всем, у кого уже есть первый клиент — даже бесплатный.", ["Сдай работу и спроси, всё ли нравится.", "Попроси короткий отзыв.", "Попроси назвать 2–3 знакомых с похожим бизнесом."], "s7", "бизнесы одной сферы знают друг друга. Довольный клиент — самая сильная реклама."],
+  ["Своё дело — ты и есть первый клиент", "экспертам, мастерам и владельцам бизнеса.", ["Поставь агента себе: сайт с записью или продавца в мессенджере.", "Заметь, сколько времени он экономит.", "Покажи коллегам по цеху, что у тебя работает."], "s8", "свой работающий пример убеждает лучше слов. Коллеги по цеху — готовые клиенты для той же услуги."],
+];
+function Sposoby() {
+  const [i, setI] = useState(0); const s = SPOSOBY[i]; const det = useRef(null);
+  const vybrat = (n) => { setI(n); if (innerWidth < 900) setTimeout(() => det.current && det.current.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
+  return html`<div class="pk-blok">
+    <div class="spos-g">${SPOSOBY.map((x, n) => html`<button key=${n} class=${"spos" + (n === i ? " on" : "")} onClick=${() => vybrat(n)}><span class="spos-n">${String(n + 1).padStart(2, "0")}</span><span class="spos-t">${x[0]}</span></button>`)}</div>
+    <div class="spos-d" ref=${det} key=${i}>
+      <h4>${s[0]}</h4>
+      <p class="pk-komu"><b>Кому подходит:</b> ${s[1]}</p>
+      <ul class="do">${s[2].map((t, k) => html`<li key=${k}>${t}</li>`)}</ul>
+      <${Shablon} t=${TEKSTY[s[3]]} />
+      <${Tip} t="Чего ждать">${s[4]}<//>
+    </div>
+  </div>`;
+}
+
+const FAQ = [
+  ["Мне неловко писать незнакомым", "Ты не продаёшь, а отдаёшь: показываешь готовый черновик бесплатно. Начни с тех мест, где ты уже клиент, — там тебя знают."],
+  ["Где взять ссылку на черновик сайта?", "Сайт собирает агент «AI-сайты». Напиши ему «выложи сайт» — он проведёт по шагам и проверит, что ссылка открывается. Пока ссылки нет — отправь скрин сайта картинкой."],
+  ["Нужно ли что-то покупать, чтобы показать сайт?", "Нет, показать черновик можно бесплатно — по ссылке или картинкой. Свой адрес сайта бизнес оплачивает сам, когда согласится. Это можно включить в цену."],
+  ["Стесняюсь назвать цену", "Напиши цену в сообщении — это проще, чем вслух. Назови спокойно и сразу добавь, что в неё входит. Уступить первому клиенту — нормально, работать даром — нет: черновик бесплатно, доделка за деньги."],
+  ["Вдруг подумают, что я мошенник?", "Добавь в сообщение ссылку на свою страницу в Instagram или Facebook — пусть видят живого человека. Влад делает так же. И не проси денег вперёд за черновик: он бесплатный."],
+  ["Куда писать: WhatsApp, Instagram, почта?", "Туда, где бизнес сам указал контакт: на карточке в Google Картах, на сайте, в профиле. Надёжнее всего почта, Telegram, WhatsApp или Viber. В директ Instagram пиши осторожно: за одинаковые сообщения незнакомым там блокируют, Влад проверял. Не пиши на личные номера, которых нет в открытом доступе, и не рассылай сотни сообщений за раз. Сколько можно в день — в шаге «Сколько писать в день»."],
+  ["А Claude сам им не напишет?", "Нет, и так задумано. Claude ищет, проверяет и готовит текст, а нажимаешь «отправить» ты — со своего номера. Живому человеку доверяют больше, чем рассылке."],
+  ["Страница-игра не появилась", "Напиши в тот же чат: «сделай страницу-игру». Не выходит — открой настройки Claude: Settings → Capabilities и включи «Create and edit files» (на старом экране — «Cloud code execution and file creation»). Если и так не выходит, Claude даст таблицу текстом — отмечай в ней."],
+  ["Отметки на странице пропали", "В бесплатном Claude и в приложении на телефоне страница может не запоминать отметки. Напиши в чат, что сделала: «написала Вишне», «Вишня ответила» — Claude обновит страницу. В платном Claude на сайте claude.ai и в программе для компьютера отметки сохраняются сами."],
+  ["Как сделать, чтобы Claude сам искал каждое утро?", "Ответь «да», когда Claude спросит про утро. В платном Claude он может сам поставить задачу на 9:00: каждое утро — 5 новых бизнесов в соседнем районе или нише и задание дня. Задачи живут в разделе Scheduled. Результат скопируй в чат со страницей-игрой — Claude добавит новых туда. В бесплатном Claude такого нет: поставь будильник на 9:00 и утром напиши в тот же чат «доброе утро»."],
+  ["Claude пишет, что не может искать в интернете", "Включи поиск: нажми «+» или значок с ползунками под полем ввода и выбери Web search. В новом виде Claude ищет в интернете сам, без кнопки. Если не выходит — открой Google Карты, набери нишу и город, выпиши 5 названий и пришли их Claude: он проверит их сайты и найдёт контакты."],
+  ["Закончился лимит Claude", "Поиск в интернете тратит лимит быстрее обычного разговора. Продолжи в том же чате, когда лимит обновится, — обычно Claude пишет, когда можно продолжить. Найденные бизнесы и таблица останутся в чате."],
+  ["Claude пишет «сайта не нашёл» — это точно?", "Не всегда: Google Карт Claude не видит. Открой бизнес в Google Картах: нет кнопки «Сайт» — это точно твой клиент. Можно и наоборот: выпиши 5 названий из Google Карт и пришли Claude — он найдёт контакты."],
+  ["У бизнеса только городской телефон", "Так часто бывает у тех, у кого нет сайта. Звони: цель звонка — попросить WhatsApp или почту, чтобы прислать пример. Текст — в сообщении «Если звонишь»."],
+  ["Можно искать клиентов в другой стране?", "Можно: назови помощнику город — например, Валенсию или Лидс — и попроси писать на языке города. Но легче начать там, где ты знаешь язык и цены. В Лидсе из 15 бизнесов ответили около восьми, а посмотреть сайт не захотел никто. В Киеве из 20 один купил."],
+  ["Спросили то, чего я не знаю", "Ответь: «Уточню и вернусь сегодня». И перешли вопрос в чат с помощником «Первый клиент» — он подскажет."],
+  ["Мне ответили грубо", "Бывает. Не спорь: «Хорошо, извините за беспокойство, хорошего дня». И переходи к следующему."],
+];
+
+const STEPS = [
+  {
+    group: "Начало",
+    menu: "Что получится",
+    kl: ["gotovo", "Найду тебе 5 бизнесов"],
+    title: html`Как получить первого клиента`,
+    lead: "Того, кто купит сайт, который собирает твой AI-агент. Бизнесы с контактами, план на день, готовые сообщения и страница-игра, где видно, кто ответил, — из одного текста.",
+    body: () => html`
+      <ul class="do">
+        <li>Выбери нишу и город<small>Стоматология, салон, прокат авто — или своё</small></li>
+        <li>Скопируй текст помощника<small>Одна кнопка</small></li>
+        <li>Вставь в новый чат Claude<small>Ответь на 4 вопроса — Claude найдёт 5 бизнесов с контактами, напишет сообщения и сделает страницу-игру. «Ещё» — следующие 5</small></li>
+        <li>Пиши каждый день со своего телефона<small>От 2 до 10 в день. Отмечай на странице, кто ответил</small></li>
+      </ul>
+      <div class="pk-mysl"><div class="pk-mysl-k">Главная мысль</div><div class="pk-mysl-t">Ты не продаёшь, ты отдаёшь.</div><p>Сначала показываешь черновик сайта бесплатно, а доделку под бизнес — уже за деньги.</p></div>
+      <${Tip} t="Цель первой недели">Не продажа, а первые ответы «да, покажите». Так было у учеников Влада, которые учились продвигаться в Instagram: они писали блогерам с предложением поработать вместе, блогеры отвечали «да, давай» — и люди впервые видели, что их предложение кому-то нужно.<//>`,
+  },
+  {
+    group: "Помощник",
+    menu: "Скопировать текст",
+    kl: ["zhdet", "Жми «Скопировать текст»"],
+    title: html`Скопировать текст`,
+    lead: "Скопируй его целиком, вставь в новый чат Claude и отправь. Claude задаст 4 вопроса, найдёт в интернете 5 бизнесов, которым нужен сайт, соберёт их открытые контакты, распишет, кому и когда писать, и подготовит каждому первое сообщение. Потом сделает страницу-игру: там ты отмечаешь, кому написала и кто ответил. Напишешь «ещё» — найдёт следующие 5.",
+    body: () => html`
+      <${Pomoshchnik} />
+      <${Tip} t="Какой Claude подойдёт">Подойдёт обычный чат Claude, бесплатный тоже: поиск в интернете есть на всех тарифах. Есть Claude Duet — можно вставить и туда.<//>
+      <${Warn} t="Пишешь ты, не Claude">Сам Claude никому не пишет — отправляешь ты, со своего телефона.<//>`,
+  },
+  {
+    menu: "Вставить в Claude",
+    kl: ["ishchet", "Минут 10–15, не закрывай"],
+    title: html`Вставить в Claude`,
+    lead: "Открой новый чат Claude, вставь текст и отправь. Поиск занимает минут 10–15, не закрывай чат.",
+    body: () => html`
+      <ul class="do"><li>Вставь текст и нажми стрелку<small>Вставить: Ctrl и V на Windows, Cmd и V на Mac.</small></li></ul>
+      <${Vstavit} />
+      <ul class="do" style=${{ counterReset: "d 1" }}><li>Ответь на 4 вопроса цифрами<small>Где ищем, какая ниша, куда тебе удобно писать и как тебя зовут.</small></li></ul>
+      <h4>Claude пишет, что не может искать в интернете</h4>
+      <ul class="do" style=${{ counterReset: "d 2" }}><li>Включи поиск<small>Нажми «+» или значок с ползунками под полем ввода и выбери Web search. В новом виде Claude ищет в интернете сам, без кнопки.</small></li></ul>
+      <${Poisk} />
+      <${Tip} t="Если не выходит">Открой Google Карты, набери нишу и город, выпиши 5 названий и пришли их Claude: он проверит их сайты и найдёт контакты.<//>`,
+  },
+  {
+    menu: "Как это выглядит",
+    kl: ["sobiraet", "Отвечаешь цифрами, я ищу"],
+    title: html`Как это выглядит`,
+    lead: "Ты отвечаешь цифрами, Claude ищет и пишет. Минут через 10–15 у тебя 5 бизнесов, их телефоны, Instagram и почта со ссылками, план на день и готовые сообщения — каждое про конкретный бизнес, а не рассылка «всем подряд».",
+    body: () => html`
+      <${Primer} />
+      <p>Отправляешь со своего телефона. Когда ответят — пересылаешь ответ в тот же чат, и Claude подсказывает, что написать дальше, и отмечает ответ на странице-игре.</p>
+      <${Tip} t="С чего начать">Начни с одной из трёх ниш — стоматология, салон красоты, прокат авто: под них у агента «AI-сайты» уже есть готовые шаблоны.<//>
+      <p class="pk-small">Это пример: бизнес выдуман. Каждый раз Claude отвечает немного по-своему.</p>`,
+  },
+  {
+    group: "Бонус",
+    menu: "Страница-игра",
+    kl: ["gotovo", "Отмечай, кто ответил"],
+    title: html`Страница-игра`,
+    lead: "Сразу после текста Claude сделает страницу — твою мини-CRM. На ней все найденные бизнесы с кнопками: позвонить, WhatsApp с готовым текстом, Instagram, почта. Отмечаешь шаги: написала → ответили → хотят демо (бесплатный черновик сайта) → демо отправлено → клиент. Страница сама считает, сколько процентов ответили и сколько захотели демо.",
+    body: () => html`
+      <p>А ещё это игра. Задание дня — минимум 2 сообщения, максимум 10. Серия — 7 дней подряд. Цель недели — 10 сообщений. За первые шаги загораются значки, а путь из пяти ступеней ведёт к первому клиенту.</p>
+      <${Igra} />
+      <p class="pk-small">Это пример: бизнес и цифры выдуманы. Страницу Claude каждый раз рисует по-своему.</p>
+      <${Tip} t="Отметки">Сохраняются сами в платном Claude — на сайте claude.ai и в программе для компьютера. В бесплатном Claude и в приложении на телефоне они могут сброситься: тогда пиши в чат «написала Вишне», «Вишня ответила» — Claude обновит страницу.<//>
+      <${Tip} t="Каждое утро — новые бизнесы">Claude спросит, хочешь ли ты каждое утро 5 новых бизнесов и задание дня. В платном Claude он может поставить это сам, на 9:00. В бесплатном — поставь будильник на 9:00 и утром напиши в тот же чат «доброе утро».<//>`,
+  },
+  {
+    group: "Сообщения",
+    menu: "Готовые сообщения",
+    kl: ["zhdet", "Впиши своё, подставлю"],
+    title: html`Готовые сообщения`,
+    lead: "Скопируй, впиши своё в квадратные скобки и отправь. Пишешь в Украине — попроси Claude: «переведи на украинский».",
+    body: () => html`<${Polya} /><${Sluchai} />`,
+  },
+  {
+    menu: "Сколько писать в день",
+    kl: ["ishchet", "Мало, лично, с перерывами"],
+    title: html`Сколько писать в день`,
+    lead: "Точных цифр мессенджеры не называют. Блокируют не за число, а за жалобы «это спам» и за поток сообщений незнакомым, на которые не отвечают. Поэтому правило простое: мало, лично и с перерывами.",
+    body: () => html`
+      <div class="grid2">
+        <div class="need pk-lim"><div class="pk-lim-n">до 10</div><div class="t">Первая неделя</div><p>новых бизнесов в день, всего.</p></div>
+        <div class="need pk-lim"><div class="pk-lim-n">до 10</div><div class="t">Дальше</div><p>Если отвечают и никто не жалуется, — до 10 в день в каждый мессенджер, не больше.</p></div>
+      </div>
+      <${Kanaly} />
+      <${Warn} t="Одно напоминание">Не ответили — одно напоминание через 2 дня, и всё. Попросили не писать — больше не пиши.<//>`,
+  },
+  {
+    menu: "Сторис",
+    kl: ["gotovo", "Пусть пишут сами"],
+    title: html`Сторис: пусть пишут тебе сами`,
+    lead: "Пока пишешь бизнесам, расскажи знакомым. Сделай скрин своего сайта с телефона, выложи его в статус WhatsApp или Viber, в сторис Telegram, Instagram или Facebook, в Одноклассники — и добавь текст. Среди знакомых всегда есть кто-то со своим делом.",
+    body: () => html`<${Polya} /><${Storis} />`,
+  },
+  {
+    group: "Деньги",
+    menu: "Сколько просить и чего ждать",
+    kl: ["gotovo", "Черновик бесплатно, доделка за деньги"],
+    title: html`Сколько просить и чего ждать`,
+    lead: "Черновик — бесплатно, доделка — за деньги.",
+    body: () => html`
+      <div class="pk-cena"><div><div class="pk-cena-k">Сколько просить</div><div class="pk-cena-n">от $250</div></div><p>Ориентир Влада за сайт. Рыночная цена простого сайта — $150–800: это цены рынка, а не обещание заработка.</p></div>
+      <p>Первому клиенту можно уступить — ради отзыва и примера в портфолио. Но правило одно: черновик — бесплатно, доделка — за деньги.</p>
+      <p>Так было в Киеве: оконная компания купила сайт за 10 000 грн.</p>
+      <h4>Чего ждать — честно</h4>
+      <${Voronki} />
+      <p>Отвечают не все, и это нормально. Как говорит Влад: не купят они — купят другие. Не сработало в одном городе или нише — меняй город или нишу, а не бросай.</p>
+      <${Tip} t="Честный прогноз первого месяца">250–400 сообщений → 1–3 сделки → первые $300–1000. Это не обещание: результаты у всех разные.<//>`,
+  },
+  {
+    group: "Ещё способы",
+    menu: "Ещё 9 способов",
+    kl: ["ishchet", "Выбери один способ"],
+    title: html`Ещё 9 способов найти первого клиента`,
+    lead: "Помощник выше ищет бизнесы в интернете. Но клиенты есть и рядом: среди знакомых, соседей и коллег. Выбери один способ, который тебе ближе, и сделай первые шаги.",
+    body: () => html`<${Sposoby} />`,
+  },
+  {
+    group: "Помощь",
+    menu: "Если что-то не так",
+    kl: ["ishchet", "Разберёмся"],
+    title: html`Если что-то не так`,
+    lead: "Самое частое и что делать.",
+    body: () => html`<div class="faq">${FAQ.map(([q, a], k) => html`<details key=${k}><summary>${q}</summary><p>${a}</p></details>`)}
+      <details><summary>Claude не открывается в моей стране</summary><p>Claude работает не во всех странах. Список стран — на сайте Anthropic: <a href="https://www.anthropic.com/supported-countries" target="_blank" rel="noopener">anthropic.com/supported-countries</a>.</p></details></div>
+      <div class="pk-final"><div class="pk-final-t">Первые сообщения ушли?</div><p>Делись первыми ответами бизнесов и отмечай Влада в сторис: Instagram @vlad_yasko.</p><a class="btn" href="https://www.instagram.com/vlad_yasko/" target="_blank" rel="noopener">Instagram @vlad_yasko<i>→</i></a></div>`,
+  },
+];
+
+function App() {
+  const read = () => Math.min(STEPS.length - 1, Math.max(0, parseInt(location.hash.slice(1) || "1", 10) - 1 || 0));
+  const [i, setI] = useState(read);
+  const [seen, setSeen] = useState(() => new Set([read()]));
+  useEffect(() => {
+    const on = () => setI(read());
+    addEventListener("hashchange", on);
+    return () => removeEventListener("hashchange", on);
+  }, []);
+  useEffect(() => {
+    setSeen((s) => new Set([...s, i]));
+    if (location.hash !== "#" + (i + 1)) history.replaceState(null, "", "#" + (i + 1));
+    scrollTo({ top: 0, behavior: "smooth" });
+  }, [i]);
+  useEffect(() => {
+    const k = (e) => {
+      if (e.target.closest("input, textarea")) return;
+      if (e.key === "ArrowRight") setI((x) => Math.min(STEPS.length - 1, x + 1));
+      if (e.key === "ArrowLeft") setI((x) => Math.max(0, x - 1));
+    };
+    addEventListener("keydown", k);
+    return () => removeEventListener("keydown", k);
+  }, []);
+  const s = STEPS[i];
+  const [menu, setMenu] = useState(false);
+  const go = (n) => { setI(n); setMenu(false); };
+  const num = (n) => String(n + 1).padStart(2, "0");
+  const grp = (n) => { for (let k = n; k >= 0; k--) if (STEPS[k].group) return STEPS[k].group; };
+  return html`<div class="layout">
+    <button class="menu-btn" onClick=${() => setMenu(true)}><span></span>Шаги <b>${num(i)}/${STEPS.length}</b></button>
+    <div class=${"sidebar-overlay" + (menu ? " open" : "")} onClick=${() => setMenu(false)}></div>
+    <aside class=${"sidebar" + (menu ? " open" : "")}>
+      <div class="sidebar-brand">
+        <div class="topnav"><span class="topnav-on">Первый клиент</span></div>
+        <div class="sidebar-sub">Подарок от Влада Яско</div>
+        <div class="sidebar-progress"><div class="sidebar-progress-bar" style=${{ width: (seen.size / STEPS.length) * 100 + "%" }}></div></div>
+      </div>
+      <nav class="sidebar-nav">
+        ${STEPS.map((x, n) => html`<${React.Fragment} key=${n}>
+          ${x.group && html`<div class="nav-group">${x.group}</div>`}
+          <button class=${"nav-item" + (n === i ? " active" : "") + (seen.has(n) ? " seen" : "")} onClick=${() => go(n)}><span class="nav-num">${num(n)}</span><span>${x.menu}</span></button>
+        <//>`)}
+      </nav>
+      <div class="sidebar-foot">Влад Яско · Instagram @vlad_yasko</div>
+    </aside>
+    <main class="main"><div class="wrap">
+      ${i === 0 && html`<header class="hero"><div class="hero-in"><div>
+        <div class="eyebrow">Подарок от Влада Яско</div>
+        <h1 class="hero-title">Первый клиент<span class="hero-sub">Того, кто <span class="hl">купит сайт</span>, который собирает твой AI-агент</span></h1>
+        <p class="hero-lead">Бизнесы с контактами, план на день, готовые сообщения и страница-игра, где видно, кто ответил, — из одного текста.</p>
+        <div class="hero-facts">
+          <div class="fact"><div class="fact-k">Где работает</div><div class="fact-v">В обычном чате Claude, бесплатный тоже</div></div>
+          <div class="fact"><div class="fact-k">Сколько времени</div><div class="fact-v">Поиск занимает минут 10–15</div></div>
+          <div class="fact"><div class="fact-k">От тебя</div><div class="fact-v">Ответить на 4 вопроса и писать каждый день со своего телефона</div></div>
+        </div>
+      </div><${HeroKlodik} /></div></header>`}
+      <div class="glass bar">
+        <button class="arrow" disabled=${i === 0} onClick=${() => go(i - 1)} aria-label="Назад">←</button>
+        <div class="track">${STEPS.map((x, n) => html`<button key=${n} aria-label=${x.menu} class=${(n <= i || seen.has(n) ? "seen " : "") + (n === i ? "on" : "")} onClick=${() => go(n)}></button>`)}</div>
+        <button class="arrow" disabled=${i === STEPS.length - 1} onClick=${() => go(i + 1)} aria-label="Дальше">→</button>
+        <div class="count"><b>${num(i)}</b> / ${STEPS.length}</div>
+      </div>
+      <article class="glass step" key=${i}>
+        <div class="step-head"><div><div class="eyebrow">Шаг ${num(i)} · ${grp(i)}</div>
+        <h2>${s.title}</h2></div><${KlGuide} kl=${s.kl} /></div>
+        <p class="lead">${s.lead}</p>
+        ${s.body()}
+        <div class="nav">
+          ${i > 0 && html`<button class="btn btn-ghost" onClick=${() => go(i - 1)}>← Назад</button>`}
+          ${i < STEPS.length - 1 && html`<button class="btn" onClick=${() => go(i + 1)}>Дальше: ${STEPS[i + 1].menu}<i>→</i></button>`}
+        </div>
+      </article>
+      <footer class="foot"><span>Влад Яско · «Как получить первого клиента»</span><span><a href="https://www.instagram.com/vlad_yasko/" target="_blank" rel="noopener">Instagram @vlad_yasko</a></span></footer>
+    </div></main>
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
+</script>
+</body>
+</html>
